@@ -1,3 +1,9 @@
 [submodule "Archipelago"]
 	path = APWorld/Archipelago
 	url = https://github.com/KayoNoykin/Archipelago
+[submodule "SoulsIds"]
+	path = BloodborneAPClient/SoulsIds
+	url = https://github.com/thefifthmatt/SoulsIds
+[submodule "SoulsFormats"]
+	path = BloodborneAPClient/SoulsFormats
+	url = https://github.com/JKAnderson/SoulsFormats
