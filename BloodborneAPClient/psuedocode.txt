@@ -1,0 +1,15 @@
+Randomizer.cs --> piece all the parts together to randomize game files
+    AP collector --> collect randomization data from archipelago
+        item creator --> create new items for things in other people games
+        local items --> re-use the existing items in game, rather than sending them through AP
+    item placer -> code to actually place the created items or reused local ones
+-------------FUTURE PLANNING---------------------
+    progression blocking --> figure out way to force fog walls back and create items to disable them for better logical gating
+    enemy randomizer
+
+C++ client injector --> use this to read checks sent out aswell as send items using memory
+    - will later have to also read and manipulate event flags
+    - KEY EVENT FLAG IS GOALING
+
+APWorld --> most placement logic will primarily be here
+    - logic can be baked in to make randomizer standalone in future
