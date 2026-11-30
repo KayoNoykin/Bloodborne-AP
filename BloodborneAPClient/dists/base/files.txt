@@ -1,0 +1,3 @@
+required files will go here
+
+assume all map files (map/mapstudio) and params (gameparam.parambnd) also paramdef? (paramdef.paramdefbnd)
