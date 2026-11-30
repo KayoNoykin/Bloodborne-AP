@@ -4,6 +4,6 @@
 [submodule "SoulsIds"]
 	path = BloodborneAPClient/SoulsIds
 	url = https://github.com/thefifthmatt/SoulsIds
-[submodule "SoulsFormats"]
-	path = BloodborneAPClient/SoulsFormats
-	url = https://github.com/JKAnderson/SoulsFormats
+[submodule "SoulsFormatsNEXT"]
+	path = BloodborneAPClient/SoulsFormatsNEXT
+	url = https://github.com/soulsmods/SoulsFormatsNEXT.git

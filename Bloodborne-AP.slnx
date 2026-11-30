@@ -1,3 +1,8 @@
 <Solution>
-  <Project Path="Bloodborne-AP.csproj" Id="a5084fc8-9efc-438c-91fb-cb742e5df259" />
+  <Project Path="Bloodborne-AP.csproj" Id="a5084fc8-9efc-438c-91fb-cb742e5df259">
+    <BuildDependency Project="BloodborneAPClient/SoulsFormatsNEXT/SoulsFormats/SoulsFormats.csproj" />
+    <BuildDependency Project="BloodborneAPClient/SoulsIds/SoulsIds/SoulsIds.csproj" />
+  </Project>
+  <Project Path="BloodborneAPClient/SoulsFormatsNEXT/SoulsFormats/SoulsFormats.csproj" />
+  <Project Path="BloodborneAPClient/SoulsIds/SoulsIds/SoulsIds.csproj" />
 </Solution>
