@@ -1,8 +1,13 @@
 <Solution>
-  <Project Path="Bloodborne-AP.csproj" Id="a5084fc8-9efc-438c-91fb-cb742e5df259">
-    <BuildDependency Project="BloodborneAPClient/SoulsFormatsNEXT/SoulsFormats/SoulsFormats.csproj" />
-    <BuildDependency Project="BloodborneAPClient/SoulsIds/SoulsIds/SoulsIds.csproj" />
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="APWorld/APWorld.pyproj" Type="888888a0-9f3d-457c-b088-3a5042f75d52" Id="3e6f0300-87b8-4792-941e-751f1acb7f5f">
+    <Platform Project="AnyCPU" />
+    <Build Project="false" />
   </Project>
-  <Project Path="BloodborneAPClient/SoulsFormatsNEXT/SoulsFormats/SoulsFormats.csproj" />
-  <Project Path="BloodborneAPClient/SoulsIds/SoulsIds/SoulsIds.csproj" />
+  <Project Path="BloodborneAPClient/Bloodborne-AP.csproj" Id="a5084fc8-9efc-438c-91fb-cb742e5df259" />
+  <Project Path="BloodborneInjector/BloodborneInjector.vcxproj" Id="338bb62a-9855-4f7a-bd88-eeeba80489f4" />
 </Solution>
