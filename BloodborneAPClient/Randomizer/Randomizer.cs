@@ -14,7 +14,7 @@ namespace RandomizerCommon
         public void Randomize()
         {
             string distDir = @"dists"; //update when file structure is more concrete
-            string gameDir = @"temp"; //this needs to be set by the user, figure it out later
+            string gameDir = @"temp"; //this needs to be set by the user, for now use filepath.txt for testing
             if (!Directory.Exists(distDir))
             {
                 throw new Exception("Missing data directory");
