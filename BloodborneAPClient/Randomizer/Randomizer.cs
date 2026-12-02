@@ -32,8 +32,14 @@ namespace RandomizerCommon
             //enemies
 
             //items
+            ///needs a file to randomize item placements as provided by AP
+            ///which means it first needs a way to get data from ap
+
 
             //write files
+            ///actually placing things as drafted by previous functions
+            ///start here - if this is not solved nothing else matters
+            ///we need to be able to move just one item first then work our way up
         }
     }
 }

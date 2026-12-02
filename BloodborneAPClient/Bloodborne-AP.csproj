@@ -87,6 +87,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Randomizer\PermutationWriter.cs" />
     <Compile Include="Randomizer\Randomizer.cs" />
     <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\ACB.cs" />
     <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\AcParts\AC4\AcParts4.cs" />
