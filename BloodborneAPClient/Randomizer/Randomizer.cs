@@ -14,7 +14,8 @@ namespace RandomizerCommon
         public void Randomize()
         {
             string distDir = @"dists"; //update when file structure is more concrete
-            string gameDir = @"temp"; //this needs to be set by the user, figure it out later
+            string gameDir = File.ReadAllText(@"filepath.txt"); //this needs to be set by the user, figure it out later
+            string modDir = @"temp"; //not garunteed to be needed but expected - this is your bloodbornepc mods folder
             if (!Directory.Exists(distDir))
             {
                 throw new Exception("Missing data directory");
