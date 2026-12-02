@@ -67,6 +67,7 @@
   <ItemGroup>
     <Content Include="dists\base\events.txt" />
     <Content Include="dists\base\files.txt" />
+    <Content Include="filepath.txt" />
     <Content Include="SoulsFormatsNEXT\.gitattributes" />
     <Content Include="SoulsFormatsNEXT\.gitignore" />
     <Content Include="SoulsFormatsNEXT\SoulsFormats.sln" />
