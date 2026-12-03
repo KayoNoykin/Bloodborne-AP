@@ -1,5 +1,14 @@
-required files will go here
-
-assume all map files (map/mapstudio) and params (gameparam.parambnd) also paramdef? (paramdef.paramdefbnd)
-
-DON'T FORGET DLC/PATCH FILES
+CUSA03173/dvdroot_ps4/param/gameparam/gameparam.parambnd
+CUSA03173/dvdroot_ps4/paramdef/paramdef.paramdefbnd
+CUSA03173/dvdroot_ps4/map/mapstudio/m21_00_00_00.msb
+CUSA03173/dvdroot_ps4/map/mapstudio/m21_01_00_00.msb
+CUSA03173/dvdroot_ps4/map/mapstudio/m22_00_00_00.msb
+CUSA03173/dvdroot_ps4/map/mapstudio/m23_00_00_00.msb
+CUSA03173/dvdroot_ps4/map/mapstudio/m23_00_00_01.msb
+CUSA03173/dvdroot_ps4/map/mapstudio/m24_00_00_00.msb
+CUSA03173/dvdroot_ps4/map/mapstudio/m24_00_00_01.msb
+CUSA03173/dvdroot_ps4/map/mapstudio/m24_01_00_00.msb
+CUSA03173/dvdroot_ps4/map/mapstudio/m24_01_00_11.msb
+CUSA03173-patch/dvdroot_ps4/param/gameparam/gameparam.parambnd
+CUSA03173-patch/dvdroot_ps4/map/mapstudio/m35_00_00_00.msb
+CUSA03173-patch/dvdroot_ps4/map/mapstudio/m36_00_00_00.msb

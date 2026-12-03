@@ -34,6 +34,7 @@
   </PropertyGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="dists\base\readme.MD" />
     <None Include="packages.config" />
     <None Include="SoulsFormatsNEXT\FORMATS.md" />
     <None Include="SoulsFormatsNEXT\LICENSE" />
