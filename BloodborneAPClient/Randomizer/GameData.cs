@@ -25,20 +25,25 @@ namespace Bloodborne_AP.Randomizer
         public readonly Dictionary<string, string> LocationNames;
 
         //Data
-        private Dictionary<string, PARAM.Layout> Layouts = new Dictionary<string, PARAM.Layout>(); // is this needed?
-        private Dictionary<string, PARAMDEF> Defs = new Dictionary<string, PARAMDEF>();
-        public Dictionary<string, PARAM> Params = new Dictionary<string, PARAM>();
-        public Dictionary<string, IMsb> Maps = new Dictionary<string, IMsb>();
-        public Dictionary<string, EMEVD> Emevds = new Dictionary<string, EMEVD>();
-        public Dictionary<string, FMG> ItemFMGs = new Dictionary<string, FMG>();
-        public Dictionary<string, Dictionary<string, FMG>> OtherItemFMGs = new Dictionary<string, Dictionary<string, FMG>>();
-        public Dictionary<string, FMG> MenuFMGs = new Dictionary<string, FMG>();
-        public Dictionary<string, Dictionary<string, FMG>> OtherMenuFMGs = new Dictionary<string, Dictionary<string, FMG>>();
-        public Dictionary<string, Dictionary<string, ESD>> Talk = new Dictionary<string, Dictionary<string, ESD>>();
+        private Dictionary<string, PARAM.Layout> Layouts = new(); // is this needed?
+        private Dictionary<string, PARAMDEF> Defs = new();
+        public ParamDictionary Params { get; private set; } = new();
+        public Dictionary<string, IMsb> Maps = new(); // maybe not needed?
+        public Dictionary<string, EMEVD> Emevds { get; private set; } = new();
+        public readonly string EnglishName = "engus";
+        public FMGDictionary ItemFMGs => AllItemFMGs[EnglishName];
+        public FMGDictionary MenuFMGs => AllMenuFMGs[EnglishName];
+        public Dictionary<string, FMGDictionary> AllItemFMGs { get; private set; } = new();
+        public Dictionary<string, FMGDictionary> AllMenuFMGs { get; private set; } = new();
+        public Dictionary<string, Dictionary<string, ESD>> Talk { get; private set; } = new();
+        public Dictionary<string, string> AI { get; private set; } = new(); // likely not needed till enemy rando implemented?
+
+        public IReadOnlyDictionary<string, MSBS> BloodborneMaps { get; private set; }
 
         // Names?
 
         private List<string> writtenFiles = new List<string>();
+        private List<string> unpackPaths = new();
 
         public GameData(string dir, FromGame game)
         {
@@ -54,5 +59,16 @@ namespace Bloodborne_AP.Randomizer
             RevLocations = Locations.ToDictionary(e => e.Value, e => e.Key)
         }
 
+        public PARAM Param(string name)
+        {
+            return Params[name];
+        }
+        public PARAM.Row Item(ItemKey key) // no ItemKey type yet
+        {
+            return Params[itemParams[key.Type]][key.ID];
+        }
+
+        public PARAM ItemParam(ItemType type) => Params[itemParams[type]];
+        public PARAM ItemParam(ItemKey key) => Params[itemParams[key.Type]];
     }
 }
