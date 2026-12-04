@@ -9,3 +9,6 @@ there are a lot of map files here, work needs to be done to identify which map f
 currently not all map files added
 
 DON'T FORGET DLC/PATCH FILES - patch has no paramdef?
+
+
+FILEPATH / ARCHIVE / LENGTH / HASH

@@ -7,7 +7,7 @@ using static SoulsIds.GameSpec;
 // start writing pseudocode here
 // while we start to figure out what the hell we're doing
 
-namespace RandomizerCommon
+namespace Bloodborne_AP.Randomizer
 {
     public class Randomizer
     {
