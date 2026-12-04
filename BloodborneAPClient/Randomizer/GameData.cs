@@ -17,9 +17,12 @@ namespace Bloodborne_AP.Randomizer
         public bool Sekiro => Type == FromGame.SDT;
 
         public readonly string Dir;
-        private static readonly Dictionary<string, string> LocationNames = new Dictionary<string, string> { };
-        private static Dictionary<string, string> MapNames = new Dictionary<string, string> { };
+        private static readonly Dictionary<string, string> BloodborneLocationNames = new Dictionary<string, string> { };
+        private static Dictionary<string, string> BloodborneMapNames = new Dictionary<string, string> { };
         // potentially need MaskLotItemTypes dict
+        public readonly Dictionary<string, string> Locations;
+        public readonly Dictionary<string, string> RevLocations; //unsure what rev is for currently, revised?
+        public readonly Dictionary<string, string> LocationNames;
 
         //Data
         private Dictionary<string, PARAM.Layout> Layouts = new Dictionary<string, PARAM.Layout>(); // is this needed?
@@ -33,8 +36,9 @@ namespace Bloodborne_AP.Randomizer
         public Dictionary<string, Dictionary<string, FMG>> OtherMenuFMGs = new Dictionary<string, Dictionary<string, FMG>>();
         public Dictionary<string, Dictionary<string, ESD>> Talk = new Dictionary<string, Dictionary<string, ESD>>();
 
+        // Names?
 
-
+        private List<string> writtenFiles = new List<string>();
 
         public GameData(string dir, FromGame game)
         {
@@ -43,6 +47,10 @@ namespace Bloodborne_AP.Randomizer
             Editor.Spec.GameDir = $@"{dir}"; // check this
             Editor.Spec.NameDir = $@"{dir}\Names"; // check this
             Editor.Spec.LayoutDir = $@"{dir}\Layouts"; // check this
+            //LotItemTypes = MaskLotItemTypes; //unsure what this is currently
+            Locations = BloodborneLocationNames;
+            LocationNames = BloodborneMapNames;
+            RevLocations = Locations.ToDictionary(e => e.Value, e => e.Key)
         }
 
     }
