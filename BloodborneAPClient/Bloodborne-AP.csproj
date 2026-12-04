@@ -235,6 +235,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Randomizer\GameData.cs" />
     <Compile Include="Randomizer\PermutationWriter.cs" />
     <Compile Include="Randomizer\Randomizer.cs" />
     <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\ACB.cs" />

@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace RandomizerCommon
+namespace Bloodborne_AP.Randomizer
 {
     public class PermutationWriter //maybe internal?
     {
