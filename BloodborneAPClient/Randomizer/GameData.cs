@@ -17,7 +17,26 @@ namespace Bloodborne_AP.Randomizer
         public bool Sekiro => Type == FromGame.SDT;
 
         public readonly string Dir;
-        private static readonly Dictionary<string, string> BloodborneLocationNames = new Dictionary<string, string> { };
+        private static readonly Dictionary<string, string> BloodborneLocationNames = new Dictionary<string, string> //double check these later
+        {
+            { "m21_00_00_00", "dream" },
+            { "m21_01_00_00", "workshop" },
+            { "m22_00_00_00", "henwick" },
+            { "m23_00_00_01", "oldyharnam" },
+            { "m24_00_00_01", "cathedral" },
+            { "m24_01_00_01", "centralyharnam" },
+            { "m24_02_00_01", "uppercathedral" },
+            { "m25_00_00_00", "cainhurst" },
+            { "m26_00_00_00", "mensis" },
+            { "m27_00_00_01", "woods" },
+            { "m28_00_00_01", "village" },
+            { "m32_00_00_01", "byrgenwerth" },
+            { "m33_00_00_00", "frontier" },
+            { "m34_00_00_00", "nightmare" },
+            { "m35_00_00_00", "research" },
+            { "m36_00_00_00", "hamlet" },
+
+        };
         private static Dictionary<string, string> BloodborneMapNames = new Dictionary<string, string> { };
         // potentially need MaskLotItemTypes dict
         public readonly Dictionary<string, string> Locations;
