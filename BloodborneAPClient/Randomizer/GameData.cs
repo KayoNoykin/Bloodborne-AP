@@ -21,7 +21,7 @@ namespace Bloodborne_AP.Randomizer
         {
             { "m21_00_00_00", "dream" },
             { "m21_01_00_00", "workshop" },
-            { "m22_00_00_00", "henwick" },
+            { "m22_00_00_00", "hemwick" },
             { "m23_00_00_01", "oldyharnam" },
             { "m24_00_00_01", "cathedral" },
             { "m24_01_00_01", "centralyharnam" },
@@ -35,9 +35,26 @@ namespace Bloodborne_AP.Randomizer
             { "m34_00_00_00", "nightmare" },
             { "m35_00_00_00", "research" },
             { "m36_00_00_00", "hamlet" },
-
         };
-        private static Dictionary<string, string> BloodborneMapNames = new Dictionary<string, string> { };
+        private static Dictionary<string, string> BloodborneMapNames = new Dictionary<string, string> 
+        {
+            { "dream", "Hunter's Dream" },
+            { "workshop", "Abandoned Old Workshop" },
+            { "hemwick", "Hemwick Charnel Lane" },
+            { "oldyharnam", "Old Yharnam" },
+            { "cathedral", "Cathedral Ward" },
+            { "centralyharnam", "Central Yharnam" },
+            { "uppercathedral", "Upper Cathedral Ward" },
+            { "cainhurst", "Cainhurst Castle" },
+            { "mensis", "Nightmare Of Mensis" },
+            { "woods", "Forbidden Woods" },
+            { "village", "Yahar'Gul, Unseen Village" },
+            { "byrgenwerth", "Byrgenwerth" },
+            { "frontier", "Nightmare Frontier" },
+            { "nightmare", "The Hunter's Nightmare" },
+            { "research", "Research Hall" },
+            { "hamlet", "Fishing Hamlet" },
+        };
         // potentially need MaskLotItemTypes dict
         public readonly Dictionary<string, string> Locations;
         public readonly Dictionary<string, string> RevLocations; //unsure what rev is for currently, revised?
