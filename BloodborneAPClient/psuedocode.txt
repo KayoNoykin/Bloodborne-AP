@@ -3,6 +3,9 @@ Randomizer.cs --> piece all the parts together to randomize game files
         item creator --> create new items for things in other people games
         local items --> re-use the existing items in game, rather than sending them through AP
     item placer -> code to actually place the created items or reused local ones
+        events are needed now it seems, items are sorted into item lots which are granted with event flags??
+        need to look into this and figure out exactly how this works
+
 -------------FUTURE PLANNING---------------------
     progression blocking --> figure out way to force fog walls back and create items to disable them for better logical gating
     enemy randomizer
