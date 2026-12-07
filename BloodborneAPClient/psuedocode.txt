@@ -6,6 +6,17 @@ Randomizer.cs --> piece all the parts together to randomize game files
         events are needed now it seems, items are sorted into item lots which are granted with event flags??
         need to look into this and figure out exactly how this works
 
+
+-------------REQUIRED CLASSES/FILES ----------------------
+LocationData+Scaper
+utils
+gamedata
+perm+writer
+annotations
+eventconfig
+
+i think this is it
+
 -------------FUTURE PLANNING---------------------
     progression blocking --> figure out way to force fog walls back and create items to disable them for better logical gating
     enemy randomizer
