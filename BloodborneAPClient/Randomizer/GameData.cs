@@ -74,7 +74,7 @@ namespace Bloodborne_AP.Randomizer
         public Dictionary<string, Dictionary<string, ESD>> Talk { get; private set; } = new();
         public Dictionary<string, string> AI { get; private set; } = new(); // likely not needed till enemy rando implemented?
 
-        public IReadOnlyDictionary<string, MSBS> BloodborneMaps { get; private set; }
+        public IReadOnlyDictionary<string, MSBB> BloodborneMaps { get; private set; }
 
         // Names?
 

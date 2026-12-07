@@ -236,8 +236,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Randomizer\GameData.cs" />
+    <Compile Include="Randomizer\LocationData.cs" />
+    <Compile Include="Randomizer\LocationScraper.cs" />
     <Compile Include="Randomizer\PermutationWriter.cs" />
     <Compile Include="Randomizer\Randomizer.cs" />
+    <Compile Include="Randomizer\TestPlacement.cs" />
     <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\ACB.cs" />
     <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\AcParts\AC4\AcParts4.cs" />
     <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\AcParts\AC4\Component\BoosterComponent.cs" />
