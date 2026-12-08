@@ -72,15 +72,6 @@
     <None Include="SoulsIds\LICENSE" />
     <None Include="SoulsIds\README.md" />
     <None Include="SoulsIds\SoulsIds\App.config" />
-    <None Include="SoulsIds\SoulsIds\obj\Debug\net6.0\SoulsIds.AssemblyInfoInputs.cache" />
-    <None Include="SoulsIds\SoulsIds\obj\Debug\net6.0\SoulsIds.assets.cache" />
-    <None Include="SoulsIds\SoulsIds\obj\Debug\net6.0\SoulsIds.csproj.AssemblyReference.cache" />
-    <None Include="SoulsIds\SoulsIds\obj\Debug\net6.0\SoulsIds.GeneratedMSBuildEditorConfig.editorconfig" />
-    <None Include="SoulsIds\SoulsIds\obj\project.assets.json" />
-    <None Include="SoulsIds\SoulsIds\obj\project.nuget.cache" />
-    <None Include="SoulsIds\SoulsIds\obj\SoulsIds.csproj.nuget.dgspec.json" />
-    <None Include="SoulsIds\SoulsIds\obj\SoulsIds.csproj.nuget.g.props" />
-    <None Include="SoulsIds\SoulsIds\obj\SoulsIds.csproj.nuget.g.targets" />
     <None Include="SoulsIds\SoulsIds\packages.config" />
     <None Include="SoulsIds\SoulsIds\SoulsIds.csproj" />
   </ItemGroup>
@@ -669,8 +660,6 @@
     <Compile Include="SoulsIds\SoulsIds\MergedMods.cs" />
     <Compile Include="SoulsIds\SoulsIds\ModRunner.cs" />
     <Compile Include="SoulsIds\SoulsIds\NightreignData.cs" />
-    <Compile Include="SoulsIds\SoulsIds\obj\Debug\net6.0\.NETCoreApp,Version=v6.0.AssemblyAttributes.cs" />
-    <Compile Include="SoulsIds\SoulsIds\obj\Debug\net6.0\SoulsIds.AssemblyInfo.cs" />
     <Compile Include="SoulsIds\SoulsIds\ParamDictionary.cs" />
     <Compile Include="SoulsIds\SoulsIds\Scraper.cs" />
     <Compile Include="SoulsIds\SoulsIds\Universe.cs" />
@@ -680,8 +669,6 @@
     <Folder Include="SoulsFormatsNEXT\SoulsFormats\obj\Debug\net9.0\refint\" />
     <Folder Include="SoulsFormatsNEXT\SoulsFormats\obj\Debug\net9.0\ref\" />
     <Folder Include="SoulsIds\SoulsIds\bin\Debug\net6.0\" />
-    <Folder Include="SoulsIds\SoulsIds\obj\Debug\net6.0\refint\" />
-    <Folder Include="SoulsIds\SoulsIds\obj\Debug\net6.0\ref\" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.8.1">

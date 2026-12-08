@@ -1,5 +1,8 @@
-﻿using System;
+﻿using SoulsFormats;
+using SoulsIds;
+using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,7 +11,41 @@ namespace Bloodborne_AP.Randomizer
 {
     internal class TestPlacement
     {
+        string? Dir = File.ReadAllText(@"filepath.txt");
         // use MSBB.Event.Treasure type for treasure in msbb
         // if treasure.TreasurePartName is not null, make new entity?
-    }
+
+        // load params and msb
+
+        // Reading custom XML paramdefs
+        var paramdefs = new List<PARAMDEF>();
+		foreach (string path in Directory.GetFiles(Dir, "*.xml"))
+		{
+			var paramdef = PARAMDEF.XmlDeserialize(path);
+				paramdefs.Add(paramdef);
+		}
+        var parms = new Dictionary<string, PARAM>();
+        var parambnd = BND4.Read(path);
+		foreach (BinderFile file in parambnd.Files)
+		{
+			string name = Path.GetFileNameWithoutExtension(file.Name);
+				var param = PARAM.Read(file.Bytes);
+	
+			// Recommended method: checks the list for any match, or you can test them one-by-one
+			if (param.ApplyParamdefCarefully(paramdefs))
+				parms[name] = param;
+	
+			// Alternative method: applies without any additional verification
+			//param.ApplyParamdef(paramdefs.Find(def => def.ParamType == param.ParamType));
+			//parms[name] = param;
+
+			//load an MSB
+
+			//arbitrarily pick a lot to write a new item to
+
+			//try to place a weapon maybe?
+
+			//write to the msb
+		}
+	}
 }
