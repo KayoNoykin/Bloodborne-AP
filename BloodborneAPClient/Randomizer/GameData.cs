@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using static SoulsIds.GameSpec;
+using System.IO;
 // add static using for LocationData and Util potentially
 
 namespace Bloodborne_AP.Randomizer
@@ -87,13 +88,38 @@ namespace Bloodborne_AP.Randomizer
             Editor = new GameEditor(game);
             Editor.Spec.GameDir = $@"{dir}";
             Editor.Spec.NameDir = $@"{dir}\Names";
-            Editor.Spec.DefDir = $@"{dir}\Defs"; // unclear if defs are needed with PARAMDEF file, will keep for now
+            Editor.Spec.DefDir = $@"{dir}\Defs"; // unclear if defs are needed with PARAMDEF file, will keep for now /// check this dir path
             Editor.Spec.LayoutDir = $@"{dir}\Layouts";
             //LotItemTypes = MaskLotItemTypes; //unsure what this is currently
             Locations = BloodborneLocationNames;
             LocationNames = BloodborneMapNames;
             RevLocations = Locations.ToDictionary(e => e.Value, e => e.Key);
         }
+
+        //load data
+
+        public void Load()
+        {
+            LoadNames();
+            LoadParams();
+            LoadMaps();
+            LoadTalks();
+            LoadScripts();
+            LoadText();
+        }
+
+        private void LoadNames() { }
+        private void LoadParams()
+        {
+            string path = $@"{Dir}\param\gameparam\gameparam.parambnd.dcx";
+            Defs = Editor.LoadDefs();
+            Dictionary<string, PARAM> dict = Editor.LoadParams(path, defs: Defs)
+        }
+        private void LoadMaps() { }
+        private void LoadTalks() { }
+        private void LoadScripts() { }
+        private void LoadText() { }
+        private void LoadLayouts() { } //potentially not needed
 
         public PARAM Param(string name)
         {
