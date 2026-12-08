@@ -87,12 +87,12 @@ namespace Bloodborne_AP.Randomizer
             Editor = new GameEditor(game);
             Editor.Spec.GameDir = $@"{dir}";
             Editor.Spec.NameDir = $@"{dir}\Names";
-            Editor.Spec.DefDir = $@"{dir}\Defs" // unclear if defs are needed with PARAMDEF file, will keep for now
+            Editor.Spec.DefDir = $@"{dir}\Defs"; // unclear if defs are needed with PARAMDEF file, will keep for now
             Editor.Spec.LayoutDir = $@"{dir}\Layouts";
             //LotItemTypes = MaskLotItemTypes; //unsure what this is currently
             Locations = BloodborneLocationNames;
             LocationNames = BloodborneMapNames;
-            RevLocations = Locations.ToDictionary(e => e.Value, e => e.Key)
+            RevLocations = Locations.ToDictionary(e => e.Value, e => e.Key);
         }
 
         public PARAM Param(string name)
