@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Bloodborne_AP.Randomizer
 {
-    public class PermutationWriter //maybe internal?
+    public class BloodborneWriter //maybe internal?
     {
         //method required to accept item (and in future event/enemy) placements
         //and then write them to the game files

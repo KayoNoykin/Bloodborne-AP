@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Bloodborne_AP.Randomizer
 {
-    internal class LocationScraper
+    internal class Utility
     {
     }
 }

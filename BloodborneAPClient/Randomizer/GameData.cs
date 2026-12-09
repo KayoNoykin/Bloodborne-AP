@@ -5,9 +5,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using static SoulsIds.GameSpec;
 using System.IO;
-// add static using for LocationData and Util potentially
+using static SoulsIds.GameSpec;
+using static Bloodborne_AP.Randomizer.LocationData;
+using static Bloodborne_AP.Randomizer.Utility;
 
 namespace Bloodborne_AP.Randomizer
 {
@@ -62,7 +63,7 @@ namespace Bloodborne_AP.Randomizer
         public readonly Dictionary<string, string> LocationNames;
 
         //Data
-        private Dictionary<string, PARAM.Layout> Layouts = new(); // is this needed?
+        //private Dictionary<string, PARAM.Layout> Layouts = new(); // is this needed?
         private Dictionary<string, PARAMDEF> Defs = new();
         public ParamDictionary Params { get; private set; } = new();
         public Dictionary<string, IMsb> Maps = new(); // maybe not needed?
@@ -119,7 +120,7 @@ namespace Bloodborne_AP.Randomizer
         private void LoadTalks() { }
         private void LoadScripts() { }
         private void LoadText() { }
-        private void LoadLayouts() { } //potentially not needed
+        //private void LoadLayouts() { } //potentially not needed
 
         public PARAM Param(string name)
         {
