@@ -18,12 +18,14 @@ namespace Bloodborne_AP.Randomizer
 		{
             string? Dir = File.ReadAllText(@"filepath.txt");
 			string parampath = $@"{Dir}\param\gameparam\gameparam.parambnd.dcx";
+			//string paramdefpath = $@"{projectRoot}\dists\Defs" // make this correct
 
             // load params and msb
 
             // Reading custom XML paramdefs
+			/// could alternatively use paramdef from game files
             var paramdefs = new List<PARAMDEF>();
-			foreach (string path in Directory.GetFiles(Dir, "*.xml"))
+			foreach (string path in Directory.GetFiles(paramdefpath, "*.xml"))
 			{
 				var paramdef = PARAMDEF.XmlDeserialize(path);
 				paramdefs.Add(paramdef);
