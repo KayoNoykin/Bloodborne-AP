@@ -17,7 +17,7 @@ namespace Bloodborne_AP.Randomizer
 		void Place()
 		{
             string? Dir = File.ReadAllText(@"filepath.txt");
-			string parampath = $@"{Dir}\param\gameparam\gameparam.parambnd";
+			string parampath = $@"{Dir}\param\gameparam\gameparam.parambnd.dcx";
 
             // load params and msb
 
@@ -44,10 +44,13 @@ namespace Bloodborne_AP.Randomizer
 				//parms[name] = param;
 
 				//load an MSB
+				/// haven't figured out how yet ://
 
 				//arbitrarily pick a lot to write a new item to
+				///use one of the early ones in central yharnam
 
 				//try to place a weapon maybe?
+				///place chikage
 
 				//write to the msb
 			}
