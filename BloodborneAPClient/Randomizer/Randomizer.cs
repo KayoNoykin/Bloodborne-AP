@@ -15,7 +15,7 @@ namespace Bloodborne_AP.Randomizer
         {
             string distDir = @"dists"; //update when file structure is more concrete
             string gameDir = File.ReadAllText(@"filepath.txt"); //this needs to be set by the user, for now use filepath.txt for testing
-            string modDir = @"temp"; //not garunteed to be needed but expected - this is your bloodbornepc mods folder
+            string modDir = @"temp"; //not garunteed to be needed but expected - this is your bloodbornepc mods folder - alternatively this is outPath
             if (!Directory.Exists(distDir))
             {
                 throw new Exception("Missing data directory");
