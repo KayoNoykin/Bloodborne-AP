@@ -16,7 +16,7 @@ namespace Bloodborne_AP.Randomizer
     {
         public readonly GameEditor Editor;
         public FromGame Type => Editor.Spec.Game;
-        public bool Sekiro => Type == FromGame.SDT;
+        public bool Bloodborne => Type == FromGame.BB;
 
         public readonly string Dir;
         private static readonly Dictionary<string, string> BloodborneLocationNames = new Dictionary<string, string> //double check these later
