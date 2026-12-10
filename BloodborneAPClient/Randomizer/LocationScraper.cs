@@ -46,7 +46,7 @@ namespace Bloodborne_AP.Randomizer
 				//parms[name] = param;
 
 				//load an MSB
-				/// haven't figured out how yet ://
+				MSBB map = MSBB.Read(mapPath); // provide proper map path here
 
 				//arbitrarily pick a lot to write a new item to
 				///use one of the early ones in central yharnam
