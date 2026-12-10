@@ -11,8 +11,8 @@ namespace Bloodborne_AP.Randomizer
 {
     public class TestPlacement
     {
-		// use MSBB.Event.Treasure type for treasure in msbb
-		// if treasure.TreasurePartName is not null, make new entity?
+        // use MSBB.Event.Treasure type for treasure in msbb
+        // if treasure.TreasurePartName is not null, make new entity?
 
 		void Place()
 		{
@@ -57,5 +57,5 @@ namespace Bloodborne_AP.Randomizer
 				//write to the msb
 			}
 		}
-	}
+    }
 }
