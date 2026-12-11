@@ -16,9 +16,10 @@ namespace Bloodborne_AP.Randomizer
 
 		void Place()
 		{
-            string? Dir = File.ReadAllText(@"filepath.txt");
-			string parampath = $@"{Dir}\param\gameparam\gameparam.parambnd.dcx";
-			string paramdefpath = @"\dists\Defs" // make this correct
+			string? Dir = @"D:\Bloodborne Unpacked\CUSA03173\dvdroot_ps4"; // just hardcode this who cares
+            string parampath = $@"{Dir}\param\gameparam\gameparam.parambnd.dcx";
+			string paramdefpath = @"\dists\Defs"; // make this correct
+			string mapPath = $@"{Dir}\map\mapstudio\m24_01_00_00.msb.dcx";
 
             // load params and msb
 
