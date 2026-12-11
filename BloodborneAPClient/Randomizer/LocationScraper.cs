@@ -18,7 +18,7 @@ namespace Bloodborne_AP.Randomizer
 		{
             string? Dir = File.ReadAllText(@"filepath.txt");
 			string parampath = $@"{Dir}\param\gameparam\gameparam.parambnd.dcx";
-			//string paramdefpath = $@"{projectRoot}\dists\Defs" // make this correct
+			string paramdefpath = @"\dists\Defs" // make this correct
 
             // load params and msb
 
@@ -46,7 +46,7 @@ namespace Bloodborne_AP.Randomizer
 				//parms[name] = param;
 
 				//load an MSB
-				MSBB map = MSBB.Read(mapPath); // provide proper map path here
+				MSBB map = MSBB.Read(mapPath); // provide proper map path here, use central yharnam
 
 				//arbitrarily pick a lot to write a new item to
 				///use one of the early ones in central yharnam
