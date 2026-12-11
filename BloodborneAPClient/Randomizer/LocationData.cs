@@ -53,7 +53,7 @@ namespace Bloodborne_AP.Randomizer
             {
                 this.Type = Type;
                 this.ID = ID;
-                this.EventID = eventTypes.Contains(Type) ? ID : -1
+                this.EventID = eventTypes.Contains(Type) ? ID : -1;
             }
         }
         // All the information on a specific location

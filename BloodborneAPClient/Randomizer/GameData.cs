@@ -118,9 +118,9 @@ namespace Bloodborne_AP.Randomizer
             Dictionary<string, PARAM> dict = Editor.LoadParams(path, defs: Defs);
         }
         private void LoadMaps() 
-        { 
+        {
             //this needs to exclude a lot of maps, figure it out
-            Maps = Editor.Load(@"map/mapstudio", path => MSBB.Read(path), "*.msb.dcx")
+            Maps = Editor.Load(@"map/mapstudio", path => MSBB.Read(path), "*.msb.dcx");
         }
         private void LoadTalks() { }
         private void LoadScripts() { }
