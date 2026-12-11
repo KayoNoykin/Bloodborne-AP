@@ -14,6 +14,8 @@ gamedata
 perm+writer
 annotations
 eventconfig
+randomizer (with AP relevant code)
+randomizer options
 
 i think this is it
 
