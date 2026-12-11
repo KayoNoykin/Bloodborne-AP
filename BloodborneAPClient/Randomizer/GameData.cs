@@ -9,6 +9,7 @@ using System.IO;
 using static SoulsIds.GameSpec;
 using static Bloodborne_AP.Randomizer.LocationData;
 using static Bloodborne_AP.Randomizer.Utility;
+using System.Runtime.CompilerServices;
 
 namespace Bloodborne_AP.Randomizer
 {
@@ -66,7 +67,7 @@ namespace Bloodborne_AP.Randomizer
         //private Dictionary<string, PARAM.Layout> Layouts = new(); // is this needed?
         private Dictionary<string, PARAMDEF> Defs = new();
         public ParamDictionary Params { get; private set; } = new();
-        public Dictionary<string, IMsb> Maps = new(); // maybe not needed?
+        public Dictionary<string, MSBB> Maps = new();
         public Dictionary<string, EMEVD> Emevds { get; private set; } = new();
         public readonly string EnglishName = "engus";
         public FMGDictionary ItemFMGs => AllItemFMGs[EnglishName];
@@ -116,7 +117,11 @@ namespace Bloodborne_AP.Randomizer
             Defs = Editor.LoadDefs();
             Dictionary<string, PARAM> dict = Editor.LoadParams(path, defs: Defs)
         }
-        private void LoadMaps() { }
+        private void LoadMaps() 
+        { 
+            //this needs to exclude a lot of maps, figure it out
+            Maps = Editor.Load(@"map/mapstudio", path => MSBB.Read(path), "*.msb.dcx")
+        }
         private void LoadTalks() { }
         private void LoadScripts() { }
         private void LoadText() { }
