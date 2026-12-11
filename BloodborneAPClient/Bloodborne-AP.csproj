@@ -526,7 +526,6 @@
     <Compile Include="SoulsIds\SoulsIds\GameSpec.cs" />
     <Compile Include="SoulsIds\SoulsIds\MergedMods.cs" />
     <Compile Include="SoulsIds\SoulsIds\ModRunner.cs" />
-    <Compile Include="SoulsIds\SoulsIds\NightreignData.cs" />
     <Compile Include="SoulsIds\SoulsIds\ParamDictionary.cs" />
     <Compile Include="SoulsIds\SoulsIds\Scraper.cs" />
     <Compile Include="SoulsIds\SoulsIds\Universe.cs" />
