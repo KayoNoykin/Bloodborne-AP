@@ -230,7 +230,6 @@
     <Compile Include="Randomizer\ItemPlacement.cs" />
     <Compile Include="Randomizer\BloodborneWriter.cs" />
     <Compile Include="Randomizer\Randomizer.cs" />
-    <Compile Include="Randomizer\TestPlacement.cs" />
     <Compile Include="Randomizer\Utility.cs" />
     <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\Binder.cs" />
     <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\BinderFile.cs" />
