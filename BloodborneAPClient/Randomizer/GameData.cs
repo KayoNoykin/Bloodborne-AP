@@ -115,7 +115,7 @@ namespace Bloodborne_AP.Randomizer
         {
             string path = $@"{Dir}\param\gameparam\gameparam.parambnd.dcx";
             Defs = Editor.LoadDefs();
-            Dictionary<string, PARAM> dict = Editor.LoadParams(path, defs: Defs)
+            Dictionary<string, PARAM> dict = Editor.LoadParams(path, defs: Defs);
         }
         private void LoadMaps() 
         { 

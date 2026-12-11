@@ -534,7 +534,6 @@
     <Compile Include="SoulsIds\SoulsIds\GameSpec.cs" />
     <Compile Include="SoulsIds\SoulsIds\MergedMods.cs" />
     <Compile Include="SoulsIds\SoulsIds\ModRunner.cs" />
-    <Compile Include="SoulsIds\SoulsIds\NightreignData.cs" />
     <Compile Include="SoulsIds\SoulsIds\obj\Debug\net6.0\.NETCoreApp,Version=v6.0.AssemblyAttributes.cs" />
     <Compile Include="SoulsIds\SoulsIds\obj\Debug\net6.0\SoulsIds.AssemblyInfo.cs" />
     <Compile Include="SoulsIds\SoulsIds\ParamDictionary.cs" />
