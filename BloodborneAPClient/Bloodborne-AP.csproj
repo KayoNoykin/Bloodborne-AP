@@ -204,7 +204,6 @@
     <Content Include="dists\Names\ThrowParam.txt" />
     <Content Include="dists\Names\WeaponGenParam.txt" />
     <Content Include="dists\Names\Wind.txt" />
-    <Content Include="filepath.txt" />
     <Content Include="psuedocode.txt" />
     <Content Include="SoulsFormatsNEXT\.gitattributes" />
     <Content Include="SoulsFormatsNEXT\.gitignore" />
