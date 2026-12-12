@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Bloodborne_AP.Randomizer
 {
-    internal class Utility
+    public class Utility
     {
     }
 }

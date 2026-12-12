@@ -7,12 +7,12 @@ using static Bloodborne_AP.Randomizer.LocationData;
 
 namespace Bloodborne_AP.Randomizer
 {
-    internal class ItemPlacement
+    public class ItemPlacement
     {
         public LocationData FindItems() { }
 
         public ItemLocs FindLocations() { }
 
-        private class ItemLocs { } 
+        public class ItemLocs { }
     }
 }

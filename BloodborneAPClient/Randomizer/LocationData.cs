@@ -15,6 +15,7 @@ namespace Bloodborne_AP.Randomizer
             PROTECTOR,
             ACCESORY,
             GOODS,
+            GEMS, // potentially needed for blood gems
         }
         // An items ID and type
         public class ItemKey 
@@ -33,9 +34,9 @@ namespace Bloodborne_AP.Randomizer
         // All ways to get any particular item
         public class ItemLocations { }
         // The different ways of getting an item - 
-        public class ItemAccess 
+        public class ItemScope 
         {
-            public enum AccessType
+            public enum ScopeType
             {
                 EVENT,
                 ENTITY,
@@ -45,11 +46,11 @@ namespace Bloodborne_AP.Randomizer
                 MODEL, // may not use
                 SPECIAL,
             }
-            private readonly HashSet<AccessType> eventTypes = new HashSet<AccessType> { AccessType.EVENT, AccessType.SHOP_INFINITE_EVENT };
-            private readonly AccessType Type;
+            private readonly HashSet<ScopeType> eventTypes = new HashSet<ScopeType> { ScopeType.EVENT, ScopeType.SHOP_INFINITE_EVENT };
+            private readonly ScopeType Type;
             public readonly int ID;
             public readonly int EventID;
-            public ItemAccess(AccessType Type, int ID)
+            public ItemScope(ScopeType Type, int ID)
             {
                 this.Type = Type;
                 this.ID = ID;
@@ -59,6 +60,6 @@ namespace Bloodborne_AP.Randomizer
         // All the information on a specific location
         public class LocationKey { }
         // Different conditions for acquiring an item at a given location
-        public class LocationAccess { }
+        public class LocationScope { }
     }
 }
