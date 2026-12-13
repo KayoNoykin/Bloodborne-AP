@@ -1,18 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{A5084FC8-9EFC-438C-91FB-CB742E5DF259}</ProjectGuid>
+    <TargetFramework>net11.0</TargetFramework>
     <OutputType>Exe</OutputType>
     <RootNamespace>Bloodborne_AP</RootNamespace>
-    <AssemblyName>Bloodborne-AP</AssemblyName>
-    <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
-    <Deterministic>true</Deterministic>
-    <TargetFrameworkProfile />
     <PublishUrl>publish\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Disk</InstallFrom>
@@ -28,42 +18,15 @@
     <IsWebBootstrapper>false</IsWebBootstrapper>
     <UseApplicationTrust>false</UseApplicationTrust>
     <BootstrapperEnabled>true</BootstrapperEnabled>
-    <NuGetPackageImportStamp>
-    </NuGetPackageImportStamp>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <PlatformTarget>AnyCPU</PlatformTarget>
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <UseWPF>true</UseWPF>
+    <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
   </PropertyGroup>
   <PropertyGroup>
     <StartupObject />
   </PropertyGroup>
   <ItemGroup>
-    <None Include="App.config" />
-    <None Include="dists\base\readme.MD" />
-    <None Include="packages.config" />
-    <None Include="SoulsFormatsNEXT\FORMATS.md" />
-    <None Include="SoulsFormatsNEXT\README.md" />
     <None Include="SoulsFormatsNEXT\SoulsFormats\SoulsFormats.csproj" />
-    <None Include="SoulsIds\LICENSE" />
-    <None Include="SoulsIds\README.md" />
-    <None Include="SoulsIds\SoulsIds\App.config" />
-    <None Include="SoulsIds\SoulsIds\packages.config" />
     <None Include="SoulsIds\SoulsIds\SoulsIds.csproj" />
   </ItemGroup>
   <ItemGroup>
@@ -206,358 +169,7 @@
     <Content Include="SoulsIds\SoulsIds.sln" />
   </ItemGroup>
   <ItemGroup>
-    <Reference Include="Archipelago.MultiClient.Net, Version=6.7.1.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\Archipelago.MultiClient.Net.6.7.1\lib\net45\Archipelago.MultiClient.Net.dll</HintPath>
-    </Reference>
-    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
-      <HintPath>..\packages\BouncyCastle.Cryptography.2.7.0\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
-    </Reference>
-    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\Archipelago.MultiClient.Net.6.7.1\lib\net45\Newtonsoft.Json.dll</HintPath>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Drawing" />
-    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Numerics" />
-    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
-      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
-    </Reference>
-    <Reference Include="System.Xaml" />
-    <Reference Include="System.Xml" />
-    <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Xml.Serialization" />
-    <Reference Include="Tommy, Version=3.1.2.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\Tommy.3.1.2\lib\net35\Tommy.dll</HintPath>
-    </Reference>
-    <Reference Include="YamlDotNet, Version=18.0.0.0, Culture=neutral, PublicKeyToken=ec19458f3c15af5e, processorArchitecture=MSIL">
-      <HintPath>..\packages\YamlDotNet.18.1.1\lib\net47\YamlDotNet.dll</HintPath>
-    </Reference>
-    <Reference Include="ZstdNet, Version=1.5.7.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\ZstdNet.1.5.7\lib\netstandard2.0\ZstdNet.dll</HintPath>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Include="Randomizer\GameData.cs" />
-    <Compile Include="Randomizer\LocationData.cs" />
-    <Compile Include="Randomizer\ItemPlacement.cs" />
-    <Compile Include="Randomizer\BloodborneWriter.cs" />
-    <Compile Include="Randomizer\Randomizer.cs" />
-    <Compile Include="Randomizer\Utility.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\Binder.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\BinderFile.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\BinderFileHeader.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\BinderHashTable.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\BinderReader.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\BND3\BND3.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\BND3\BND3Reader.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\BND3\IBND3.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\BND4\BND4.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\BND4\BND4Reader.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\BND4\IBND4.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\BND\BND.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\BXF3\BXF3.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\BXF3\BXF3Reader.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\BXF3\IBXF3.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\BXF4\BXF4.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\BXF4\BXF4Reader.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\BXF4\IBXF4.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Binder\IBinder.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\ACB.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\ANI.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\BHD5.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\BND2\BND2.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\BND2\BND2FileHeader.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\BND2\BND2Reader.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\BND2\IBND2.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\BTAB.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\BTL.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\BTPB.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\CCM.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\CLM2.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\DBSUB.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\DCX.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\DRB\Anik.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\DRB\Anim.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\DRB\Anio.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\DRB\Control.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\DRB\Dlg.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\DRB\Dlgo.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\DRB\DRB.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\DRB\Scdk.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\DRB\Scdl.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\DRB\Scdo.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\DRB\Shape.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\DRB\Texture.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\EDD.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\EDGE.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\EMELD.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\EMEVD\EMEVD.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\EMEVD\Event.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\EMEVD\Instruction.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\EMEVD\Layer.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\EMEVD\Parameter.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\ENFL.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\ESD.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\F2TR.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FFXDLSE\Action.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FFXDLSE\Evaluatable.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FFXDLSE\FFXDLSE.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FFXDLSE\FXEffect.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FFXDLSE\Param.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FFXDLSE\ParamList.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FFXDLSE\Primitive.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FFXDLSE\ResourceSet.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FFXDLSE\State.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FFXDLSE\StateMap.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FFXDLSE\Trigger.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\Dummy.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\FLVER0\BufferLayout.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\FLVER0\FLVER0.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\FLVER0\FLVER0Header.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\FLVER0\Material.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\FLVER0\Mesh.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\FLVER0\Texture.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\FLVER0\VertexBuffer.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\FLVER2\BufferLayout.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\FLVER2\EdgeIndexCompression.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\FLVER2\FaceSet.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\FLVER2\FLVER2.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\FLVER2\GXList.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\FLVER2\Material.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\FLVER2\Mesh.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\FLVER2\SekiroUnkStruct.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\FLVER2\SkeletonSet.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\FLVER2\Texture.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\FLVER2\VertexBuffer.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\IFlver.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\LayoutMember.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\Node.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\Vertex.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\VertexBoneIndices.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\VertexBoneWeights.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FLVER\VertexColor.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FMB.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FMG.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FSDATA.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\FXR3.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\GPARAM.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\GRASS.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\LUAGNL.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\LUAINFO.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MATBIN.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MCG.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MCP.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\AnimToRigTableMap.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\Event.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\EventTrack.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\FileNameLookupTable.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\LookupTable.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\MorphemeBundleEnums.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\MorphemeBundleGeneric.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\MorphemeBundleGUID.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\MorphemeBundle_Base.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\MorphemeFileHeader.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\MorphemeSizeAlignFormatting.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\NetworkBundle.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\Network\MessageDef.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\Network\MorphemeNodeDef.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\Network\NodeAttrib\NodeAttribBase.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\Network\NodeAttrib\NodeAttribBool.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\Network\NodeAttrib\NodeAttribSourceAnim.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\Network\NodeAttrib\NodeAttribSourceEventTrack.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\Network\NodeAttrib\NodeAttribUnknown.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\Network\NodeDataSet.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\Network\NodeDef.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\Network\SmStateList.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\Rig.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\RigToAnimEntryMap.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\MorphemeBundle\RigToAnimMap.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\NMB.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\NSA\DequantizationFactor.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\NSA\DequantizationInfo.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\NSA\DynamicSegment.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\NSA\NSA.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\NSA\NSAHeader.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\NSA\NSAVec3.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\NSA\RootMotionSegment.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\NSA\RotationData.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\NSA\StaticSegment.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Morpheme\NSA\TranslationData.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MQB\CustomData.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MQB\Cut.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MQB\Disposition.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MQB\MQB.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MQB\Resource.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MQB\Timeline.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MQB\Transform.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\FormatReference.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\IMsb.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB1\EventParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB1\ModelParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB1\MSB1.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB1\PartsParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB1\PointParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB2\EventParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB2\LayerParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB2\MapstudioBoneName.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB2\MapstudioPartsPose.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB2\ModelParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB2\MSB2.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB2\PartsParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB2\PointParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB2\RouteParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB3\EventParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB3\LayerParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB3\MapstudioBoneName.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB3\MapstudioPartsPose.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB3\ModelParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB3\MSB3.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB3\PartsParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB3\PointParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSB3\RouteParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MsbBoundingBox.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBB\EventParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBB\ModelParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBB\MSBB.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBB\PartsParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBB\PointParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBDR\EventParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBDR\MapstudioTree.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBDR\ModelParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBDR\MSBDR.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBDR\PartsParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBDR\PointParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBD\EventParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBD\MapstudioTree.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBD\ModelParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBD\MSBD.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBD\PartsParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBD\PointParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBE\EventParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBE\ModelParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBE\MSBE.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBE\PartsParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBE\PointParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBE\RouteParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBN\MSBN.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBN\MSBN.ModelSection.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBN\MSBN.PartsSection.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBReference.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBS\EventParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBS\ModelParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBS\MSBS.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBS\PartsParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBS\PointParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBS\RouteParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBVD\EventParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBVD\LayerParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBVD\MapStudioTreeParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBVD\ModelParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBVD\MSBVD.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBVD\PartsParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBVD\PointParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBVD\RouteParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBV\EventParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBV\LayerParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBV\MapStudioTreeParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBV\ModelParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBV\MSBV.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBV\PartsParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBV\PointParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\MSBV\RouteParam.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MSB\Shape.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\MTD.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\NGP.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\NVA.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\NVM.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\AC4\Zero3.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\ACE3\BND0.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\KF4\CHR.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\KF4\DAT.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\KF4\MAP.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\KF4\OM2.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\Kuon\BND0.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\Kuon\DVDBND0.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\MDL.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\MDL0.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\MDL4.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\MDLEnum.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\MWC\DEV.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\MWC\MDAT.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\MWC\MMD.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\MWC\OTR.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\MWC\SMD.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\MWC\TDAT.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\Otogi2\DAT.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\Other\SOM\MDO.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\PARAM\Deprecated\Enum.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\PARAM\Deprecated\Layout.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\PARAM\PARAMDEF\Field.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\PARAM\PARAMDEF\PARAMDEF.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\PARAM\PARAMDEF\XmlSerializer.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\PARAM\PARAMTDF.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\PARAM\ParamUtil.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\PARAM\PARAM\Cell.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\PARAM\PARAM\PARAM.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\PARAM\PARAM\Row.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\PMDCL.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\RMB.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\SMD4\Bone.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\SMD4\Mesh.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\SMD4\SMD4.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\SMD4\Vertex.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\SMD4\VertexBoneIndices.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\SMD4\VertexBoneWeights.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\TAE3\TAE3.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\TAE3\TAE3.Event.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\TPF\DDS.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\TPF\Headerizer.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\TPF\SecretHeaderizer.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Formats\TPF\TPF.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Oodle\IOodleCompressor.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Oodle\Oodle.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Oodle\Oodle26.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Oodle\Oodle28.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Oodle\Oodle29.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Util\Attributes.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Util\BinaryReaderEx.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Util\BinaryWriterEx.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Util\Exceptions.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Util\ISoulsFile.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Util\Kernel32.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Util\ListExtensions.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Util\SFEncoding.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Util\SFUtil.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Util\SoulsFile.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Util\SupportsAlphaAttribute.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Util\Triangles\Triangle.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Util\Triangles\TriangleStrip.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Util\Triangles\TriangleStripCollection.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Util\XmlNodeExtensions.cs" />
-    <Compile Include="SoulsFormatsNEXT\SoulsFormats\Util\XmlWriterExtensions.cs" />
-    <Compile Include="SoulsIds\SoulsIds\AST.cs" />
-    <Compile Include="SoulsIds\SoulsIds\BhdExtractor.cs" />
-    <Compile Include="SoulsIds\SoulsIds\EMEDF.cs" />
-    <Compile Include="SoulsIds\SoulsIds\ESDEdits.cs" />
-    <Compile Include="SoulsIds\SoulsIds\Events.cs" />
-    <Compile Include="SoulsIds\SoulsIds\FMGDictionary.cs" />
-    <Compile Include="SoulsIds\SoulsIds\FMGX.cs" />
-    <Compile Include="SoulsIds\SoulsIds\GameEditor.cs" />
-    <Compile Include="SoulsIds\SoulsIds\GameSpec.cs" />
-    <Compile Include="SoulsIds\SoulsIds\MergedMods.cs" />
-    <Compile Include="SoulsIds\SoulsIds\ModRunner.cs" />
-    <Compile Include="SoulsIds\SoulsIds\ParamDictionary.cs" />
-    <Compile Include="SoulsIds\SoulsIds\Scraper.cs" />
-    <Compile Include="SoulsIds\SoulsIds\Universe.cs" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.8.1">
@@ -571,16 +183,16 @@
       <Install>false</Install>
     </BootstrapperPackage>
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
-    <PropertyGroup>
-      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
-    </PropertyGroup>
-    <Error Condition="!Exists('..\packages\ZstdNet.1.5.7\build\ZstdNet.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\ZstdNet.1.5.7\build\ZstdNet.targets'))" />
-    <Error Condition="!Exists('..\packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.3\build\Microsoft.NETFramework.ReferenceAssemblies.net48.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.3\build\Microsoft.NETFramework.ReferenceAssemblies.net48.targets'))" />
-    <Error Condition="!Exists('..\packages\Microsoft.NETFramework.ReferenceAssemblies.net481.1.0.3\build\Microsoft.NETFramework.ReferenceAssemblies.net481.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.NETFramework.ReferenceAssemblies.net481.1.0.3\build\Microsoft.NETFramework.ReferenceAssemblies.net481.targets'))" />
-  </Target>
-  <Import Project="..\packages\ZstdNet.1.5.7\build\ZstdNet.targets" Condition="Exists('..\packages\ZstdNet.1.5.7\build\ZstdNet.targets')" />
-  <Import Project="..\packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.3\build\Microsoft.NETFramework.ReferenceAssemblies.net48.targets" Condition="Exists('..\packages\Microsoft.NETFramework.ReferenceAssemblies.net48.1.0.3\build\Microsoft.NETFramework.ReferenceAssemblies.net48.targets')" />
-  <Import Project="..\packages\Microsoft.NETFramework.ReferenceAssemblies.net481.1.0.3\build\Microsoft.NETFramework.ReferenceAssemblies.net481.targets" Condition="Exists('..\packages\Microsoft.NETFramework.ReferenceAssemblies.net481.1.0.3\build\Microsoft.NETFramework.ReferenceAssemblies.net481.targets')" />
+  <ItemGroup>
+    <PackageReference Include="Archipelago.MultiClient.Net" Version="6.7.1" />
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
+    <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.2" />
+    <PackageReference Include="Tommy" Version="3.1.2" />
+    <PackageReference Include="YamlDotNet" Version="18.1.1" />
+    <PackageReference Include="ZstdNet" Version="1.5.7" />
+  </ItemGroup>
+  <ItemGroup Label="Compile items now included by globbing that were not in the original project file">
+    <Compile Remove="SoulsIds\SoulsIds\NightreignData.cs" />
+    <Compile Remove="Randomizer\LocationScraper.cs" />
+  </ItemGroup>
 </Project>
