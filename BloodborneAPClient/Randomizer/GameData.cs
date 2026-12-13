@@ -58,10 +58,26 @@ namespace Bloodborne_AP.Randomizer
             { "research", "Research Hall" },
             { "hamlet", "Fishing Hamlet" },
         };
-        // potentially need MaskLotItemTypes dict
+        private readonly static Dictionary<uint, ItemType> MaskItemTypes = new()
+        {
+            [0x0000_0000] = ItemType.Weapon,
+            [0x1000_0000] = ItemType.Protector,
+            [0x2000_0000] = ItemType.Accessory,
+            [0x4000_0000] = ItemType.Goods,
+            //gem is also potentially needed
+            //[0x8000_0000] = ItemType.Gem,
+        };
+        private readonly static Dictionary<ItemType, uint> ItemTypeMasks = MaskItemTypes.ToDictionary(e => e.Value, e => e.Key);
         public readonly Dictionary<string, string> Locations;
         public readonly Dictionary<string, string> RevLocations; //unsure what rev is for currently, revised?
         public readonly Dictionary<string, string> LocationNames;
+        private readonly static Dictionary<ItemType, string> itemParams = new()
+        {
+            [ItemType.Weapon] = "EquipParamWeapon",
+            [ItemType.Protector] = "EquipParamProtector",
+            [ItemType.Accessory] = "EquipParamAccessory",
+            [ItemType.Goods] = "EquipParamGoods",
+        };
 
         //Data
         //private Dictionary<string, PARAM.Layout> Layouts = new(); // is this needed?
@@ -131,8 +147,9 @@ namespace Bloodborne_AP.Randomizer
         {
             return Params[name];
         }
-        public PARAM.Row Item(ItemKey key) // no ItemKey type yet
+        public PARAM.Row Item(ItemKey key)
         {
+            key = NormalizeWeapon(key);
             return Params[itemParams[key.Type]][key.ID];
         }
 

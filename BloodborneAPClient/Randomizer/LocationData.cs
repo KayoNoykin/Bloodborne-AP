@@ -11,11 +11,12 @@ namespace Bloodborne_AP.Randomizer
         // plan what data types are needed
         public enum ItemType
         {
-            WEAPON,
-            PROTECTOR,
-            ACCESORY,
-            GOODS,
-            GEMS, // potentially needed for blood gems
+            Weapon = 0,
+            Protector = 1,
+            Accessory = 2,
+            Goods = 3,
+            Gem = 4, // potentially needed for blood gems
+            Custom = 5
         }
         // An items ID and type
         public class ItemKey 
