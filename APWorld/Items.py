@@ -1,0 +1,1 @@
+#define class for BloodborneItemData, and BloodborneItem, then create objects for every item in the game (fun)

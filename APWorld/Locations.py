@@ -1,0 +1,1 @@
+#define classes for BloodborneLocationData and BloodborneLocation, then list every location in the game (fun)
