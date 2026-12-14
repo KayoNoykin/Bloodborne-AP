@@ -4,7 +4,7 @@
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>3e6f0300-87b8-4792-941e-751f1acb7f5f</ProjectGuid>
     <ProjectHome>.</ProjectHome>
-    <StartupFile>__init__.py</StartupFile>
+    <StartupFile>worlds\bloodborne\__init__.py</StartupFile>
     <SearchPath>
     </SearchPath>
     <WorkingDirectory>.</WorkingDirectory>
@@ -22,10 +22,10 @@
     <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="Items.py" />
-    <Compile Include="Locations.py" />
-    <Compile Include="Options.py" />
-    <Compile Include="__init__.py" />
+    <Compile Include="worlds\bloodborne\Items.py" />
+    <Compile Include="worlds\bloodborne\Locations.py" />
+    <Compile Include="worlds\bloodborne\Options.py" />
+    <Compile Include="worlds\bloodborne\__init__.py" />
     <Compile Include="Archipelago\.github\type_check.py" />
     <Compile Include="Archipelago\AdventureClient.py" />
     <Compile Include="Archipelago\AHITClient.py" />
@@ -2515,6 +2515,8 @@
     <Folder Include="Archipelago\worlds\_sc2common\" />
     <Folder Include="Archipelago\worlds\_sc2common\bot\" />
     <Folder Include="Archipelago\worlds\_sc2common\bot\proto\" />
+    <Folder Include="worlds\" />
+    <Folder Include="worlds\bloodborne\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Archipelago\.coveragerc" />
