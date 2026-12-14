@@ -29,21 +29,30 @@ namespace Bloodborne_AP.Randomizer
                 this.ID = ID;
             }
             //second ItemKey definition maybe needed?
+            public bool Equals(ItemKey o) => o != null && Type == o.Type && ID == o.ID;
         }
         // One way to get an item
-        public class ItemLocation 
+        public class ItemLocation //change this
         {
-            public readonly List<LocationKey> Keys;
+            public readonly ItemKey Item;
+            public readonly List<Location> Locs;
             public readonly ItemScope Scope;
             public LocationScope LocScope;
-            public ItemLocation(ItemScope Scope)
+            public bool DLC { get; set; }
+            public bool CreateLocation { get; set; }
+            public AreaSilo Silo { get; set; } = AreaSilo.Default;
+            public string ItemName { get; set; }
+            internal ItemLocation(ItemKey item, ItemScope Scope, LocationScope LocScope)
             {
-                this.Keys = new List<LocationKey>();
+                Item = item;
+                Locs = new List<Location>();
                 this.Scope = Scope;
+                this.LocScope = LocScope;
             }
+            public ItemLocKey Key = new ItemLocKey(Item, LocScope);
             public SortedSet<string> GetLocations()
             {
-                return new SortedSet<string>(Keys.SelectMany(k => k.Entities.Select(e => e.MapName)).Where(m => m != ""));
+                return new SortedSet<string>(Locs.SelectMany(k => k.Entities.Select(e => e.MapName)).Where(m => m != ""));
             }
             public int? ForcedQuantity { get; set; } // used for the AP part of this
             public int Quantity
@@ -53,10 +62,13 @@ namespace Bloodborne_AP.Randomizer
                     if (ForcedQuantity.HasValue && ForcedQuantity.Value > 0)
                         return ForcedQuantity.Value;
 
-                    int min = Keys.Select(k => k.Quantity).DefaultIfEmpty().Min();
-                    return Math.Max(1, min);
+                    return Math.Max(1, Locs.Select(k => k.Quantity).DefaultIfEmpty().Min());
                 }
             }
+        }
+        public class Location
+        {
+
         }
         // All ways to get any particular item
         public class ItemLocations { }
@@ -65,15 +77,16 @@ namespace Bloodborne_AP.Randomizer
         {
             public enum ScopeType
             {
-                EVENT,
-                ENTITY,
-                MATERIAL,
-                SHOP_INFINITE,
-                SHOP_INFINITE_EVENT,
-                MODEL, // may not use
-                SPECIAL,
+                Event,
+                Entity,
+                Material,
+                ShopInfinite,
+                ShopInfiniteEvent,
+                Model, // may not use
+                Special,
+                Asset,
             }
-            private readonly HashSet<ScopeType> eventTypes = new HashSet<ScopeType> { ScopeType.EVENT, ScopeType.SHOP_INFINITE_EVENT };
+            private readonly HashSet<ScopeType> eventTypes = new HashSet<ScopeType> { ScopeType.Event, ScopeType.ShopInfiniteEvent };
             private readonly ScopeType Type;
             public readonly int ID;
             public readonly int EventID;
@@ -82,6 +95,16 @@ namespace Bloodborne_AP.Randomizer
                 this.Type = Type;
                 this.ID = ID;
                 this.EventID = eventTypes.Contains(Type) ? ID : -1;
+            }
+        }
+        public class ItemLocKey
+        {
+            public readonly ItemKey Item;
+            public readonly LocationScope Scope;
+            public ItemLocKey(ItemKey Item, LocationScope Scope)
+            {
+                this.Item = Item;
+                this.Scope = Scope;
             }
         }
         // All the information on a specific location
@@ -150,5 +173,6 @@ namespace Bloodborne_AP.Randomizer
         // Different conditions for acquiring an item at a given location
         public class LocationScope { }
         public class EntityID { }
+        public class AreaSilo { }
     }
 }
