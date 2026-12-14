@@ -100,10 +100,10 @@ namespace Bloodborne_AP.Randomizer
         private List<string> writtenFiles = new List<string>();
         private List<string> unpackPaths = new();
 
-        public GameData(string dir, FromGame game)
+        public GameData(string dir)
         {
             Dir = dir;
-            Editor = new GameEditor(game);
+            Editor = new GameEditor(FromGame.BB);
             Editor.Spec.GameDir = $@"{dir}";
             Editor.Spec.NameDir = $@"{dir}\Names";
             Editor.Spec.DefDir = $@"{dir}\Defs"; // unclear if defs are needed with PARAMDEF file, will keep for now /// check this dir path
