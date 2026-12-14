@@ -4085,6 +4085,7 @@
     <Content Include="Archipelago\worlds\_sc2common\requirements.txt" />
     <Content Include="Archipelago\_speedups.pyx" />
     <Content Include="Archipelago\_speedups.pyxbld" />
+    <Content Include="worlds\bloodborne\archipelago.json" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
   <!-- Uncomment the CoreCompile target to enable the Build command in
