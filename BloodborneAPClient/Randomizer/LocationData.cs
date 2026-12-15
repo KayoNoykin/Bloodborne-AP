@@ -66,10 +66,6 @@ namespace Bloodborne_AP.Randomizer
                 }
             }
         }
-        public class Location
-        {
-
-        }
         // All ways to get any particular item
         public class ItemLocations { }
         // The different ways of getting an item - 
@@ -108,11 +104,11 @@ namespace Bloodborne_AP.Randomizer
             }
         }
         // All the information on a specific location
-        public class LocationKey 
+        public class Location 
         {
             public enum LocationType
             {
-                LOT, SHOP
+                Lot, Shop, External
             }
             public readonly LocationType Type;
             public readonly int ID;
@@ -121,8 +117,12 @@ namespace Bloodborne_AP.Randomizer
             public readonly List<EntityID> Entities;
             public int Quantity;
             public readonly float Chance; // potentially not needed as we are only doing AP stuff for now
-            public readonly LocationKey Base;
-            public LocationKey(LocationType Type, int ID, string Text, List<EntityID> Entities, int Quantity, float Chance, LocationKey Base)
+            public readonly string Subtype; // maybe not needed?
+            public readonly long ExternalID;
+            public readonly Location OtherBase;
+            public Location(
+                LocationType Type, int ID, string Text, 
+                List<EntityID> Entities, int Quantity, float Chance, Location OtherBase, string Subtype = null, long ExternalID = 0)
             {
                 this.Type = Type;
                 this.ID = ID;
@@ -130,34 +130,31 @@ namespace Bloodborne_AP.Randomizer
                 this.Entities = Entities;
                 this.Quantity = Quantity;
                 this.Chance = Chance;
-                this.Base = Base;
-                if (Base != null && Base.Type != Type)
+                this.OtherBase = OtherBase;
+                this.Subtype = Subtype;
+                this.ExternalID = ExternalID;
+                if (OtherBase != null && OtherBase.Type != Type)
                 {
-                    throw new Exception($"Bad base {Base} for {Text}");
+                    throw new Exception($"Bad base {OtherBase} for {Text}");
                 }
-                this.maxSlots = 1;
+                _maxSlots = 1;
             }
-            public int BaseID
-            {
-                get
-                {
-                    return Base == null ? ID : Base.ID;
-                }
-            }
-            private int maxSlots;
+            public int BaseID => BaseLocation.ID;
+            public Location BaseLocation => OtherBase ?? this;
+            private int _maxSlots;
             public int MaxSlots
             {
                 get
                 {
-                    if (Base != null)
+                    if (OtherBase != null)
                     {
-                        return Base.maxSlots;
+                        return OtherBase._maxSlots;
                     }
-                    return maxSlots;
+                    return _maxSlots;
                 }
                 set
                 {
-                    if (Type == LocationType.SHOP || Base != null)
+                    if (Type == LocationType.Shop || OtherBase != null)
                     {
                         throw new Exception($"{this} can have no properties - not base lot");
                     }
@@ -165,7 +162,15 @@ namespace Bloodborne_AP.Randomizer
                     {
                         throw new Exception($"Cannot set {this} to {value} slots");
                     }
-                    maxSlots = value;
+                    _maxSlots = value;
+                }
+            }
+            public string ParamName
+            {
+                get
+                {
+                    if (Type == LocationType.External) throw new Exception($"Eternal location has no param: {this}");
+                    return (Type == LocationType.Lot ? "ItemLotParam" : "ShopLineupParam") + (Subtype == null ? "" : $"_{Subtype}");
                 }
             }
 
