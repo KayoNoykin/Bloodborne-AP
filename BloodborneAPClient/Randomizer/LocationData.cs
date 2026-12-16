@@ -67,7 +67,16 @@ namespace Bloodborne_AP.Randomizer
             }
         }
         // All ways to get any particular item
-        public class ItemLocations { }
+        public class ItemLocations 
+        {
+            public readonly SortedDictionary<LocationScope, ItemLocation> Locations;
+            public bool Unique { get; set; }
+            public ItemLocations()
+            {
+                Locations = new();
+                Unique = false;
+            }
+        }
         // The different ways of getting an item
         public class ItemScope 
         {
@@ -178,6 +187,36 @@ namespace Bloodborne_AP.Randomizer
         // Different conditions for acquiring an item at a given location
         public class LocationScope { }
         public class EntityID { }
-        public class AreaSilo { }
+
+        // Silos
+        // not entirely sure how much is needed for ap only
+        public enum AreaSiloType
+        {
+            None,
+            DLC,
+            Region,
+        }
+        // Index is index in region list ///look harder
+        public record AreaSilo(AreaSiloType Type, int Index, string Name = null)
+        {
+            public static readonly AreaSilo Default = new AreaSilo(AreaSiloType.None, 0);
+            public static AreaSilo ForDlc(bool dlc) => new AreaSilo(AreaSiloType.DLC, dlc ? 1 : 0, dlc ? "dlc" : "base");
+            public bool IsDefault() => Type == AreaSiloType.None;
+            public bool IsBaseGame() => Type == AreaSiloType.DLC && Index == 0;
+            public bool IsDlc() => Type == AreaSiloType.DLC && Index == 1;
+        }
+        // maybe even less needed
+        public enum ItemSiloType
+        {
+            None,
+            Manual,
+            WeaponType,
+            ArmorType,
+        }
+        public record ItemSilo(ItemSiloType Type, int Index, string Name = null)
+        {
+            public static readonly ItemSilo Default = new ItemSilo(ItemSiloType.None, 0);
+            public bool IsDefault() => Type == ItemSiloType.None;
+        }
     }
 }
