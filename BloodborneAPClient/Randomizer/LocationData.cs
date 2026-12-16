@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 using static SoulsIds.GameSpec;
@@ -190,7 +191,7 @@ namespace Bloodborne_AP.Randomizer
             public readonly int ID;
             //debugging only
             public readonly string Text;
-            public readonly List<EntityID> Entities;
+            public readonly List<Entity> Entities;
             public int Quantity;
             public readonly float Chance; // potentially not needed as we are only doing AP stuff for now
             public readonly string Subtype; // maybe not needed?
@@ -198,7 +199,7 @@ namespace Bloodborne_AP.Randomizer
             public readonly Location OtherBase;
             public Location(
                 LocationType Type, int ID, string Text,
-                List<EntityID> Entities, int Quantity, float Chance, Location OtherBase, string Subtype = null, long ExternalID = 0)
+                List<Entity> Entities, int Quantity, float Chance, Location OtherBase, string Subtype = null, long ExternalID = 0)
             {
                 this.Type = Type;
                 this.ID = ID;
@@ -251,6 +252,80 @@ namespace Bloodborne_AP.Randomizer
             }
 
         }
-        public class EntityID { }
+        // look over ALL of this bit again
+        public class Entity // we will delay as much as possible with anything to do with entities but this is needed for now
+        {
+            public string Name { get; set; }
+            public string MapName { get; set; }
+            public uint EntityID { get; set; }
+            public int CharaInitID { get; set; }
+            // Internal
+            public int NPCParamID { get; set; }
+            public int AssetID { get; set; }
+            public List<uint> GroupIDs { get; set; }
+            public string Type { get; set; }
+            public Vector3? Position { get; set; }
+            public int NameID { get; set; }
+            public int TalkID { get; set; }
+            // Covers _01 and _02 maps, may be needed for bloodborne, remove later if not
+            public string OriginalMapName { get; set; }
+
+            public Entity() { }
+            public Entity(
+                string MapName, string Name,
+                uint EntityID = 0, int NPCParamID = -1, int CharaInitID = 1, List<uint> GroupIDs = null,
+                string Type = null)
+            {
+                this.MapName = MapName;
+                this.Name = Name;
+                this.EntityID = EntityID;
+                this.NPCParamID = NPCParamID;
+                this.CharaInitID = CharaInitID;
+                this.GroupIDs = GroupIDs;
+                this.Type = Type;
+            }
+            public List<uint> GetEntityIDs()
+            {
+                List<uint> ids = new();
+                if (EntityID > 0)
+                {
+                    ids.Add(EntityID);
+                }
+                if (GroupIDs != null)
+                {
+                    ids.AddRange(GroupIDs);
+                }
+                return ids;
+            }
+            public string ModelName
+            {
+                get
+                {
+                    int sepIndex = Name.LastIndexOf('_');
+                    if (MapName == "" || sepIndex <= 0) return null;
+                    string name = Name;
+                    if (name.StartsWith("m") && name.Contains("-")) // this bit may not be needed? ER only?
+                    {
+                        name = name.Split('-')[1];
+                        sepIndex = name.LastIndexOf('_');
+                    }
+                    return name.Substring(0, sepIndex);
+                }
+            }
+            public int GetModelID()
+            {
+                string model = ModelName;
+                if (model == null) return -1;
+                else if (model.StartsWith("c")) return int.Parse(model.Substring(1));
+                else if (model.StartsWith("AEG")) return int.Parse(model.Substring(3, 3) + model.Substring(7, 3));
+                return -1;
+            }
+            public Entity DeepCopy()
+            {
+                Entity other = (Entity)MemberwiseClone();
+                other.GroupIDs = GroupIDs?.ToList();
+                return other;
+            }
+        }
     }
 }
