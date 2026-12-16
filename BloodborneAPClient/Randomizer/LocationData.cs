@@ -13,7 +13,7 @@ namespace Bloodborne_AP.Randomizer
     {
         // Dictionarys
         // Location info for all items
-        public readonly SortedDictionary<ItemKey, ItemLocation> Items = new();
+        public readonly SortedDictionary<ItemKey, ItemLocations> Items = new();
         //Index of locations by availability
         public readonly SortedDictionary<LocationScope, List<ItemLocKey>> Locations = new();
         //Boss entity to flag mapping - maybe not needed?
@@ -21,6 +21,70 @@ namespace Bloodborne_AP.Randomizer
 
         // methods
         public LocationData() { }
+
+        public ItemLocation AddLocations(ItemKey item, ItemScope scope, LocationScope locScope, IEnumerable<Location> locs)
+        {
+            if (!Items.TryGetValue(item, out ItemLocations itemLocs))
+            {
+                Items[item] = itemLocs = new ItemLocations();
+            }
+            if (!itemLocs.Locations.TryGetValue(locScope, out ItemLocation itemLoc))
+            {
+                itemLocs.Locations[locScope] = itemLoc = new ItemLocation(item, scope, locScope);
+            }
+            itemLoc.Locs.AddRange(locs);
+            if (!Locations.TryGetValue(locScope, out List<ItemLocKey> keys))
+            {
+                Locations[locScope] = keys = new List<ItemLocKey>();
+            }
+            keys.Add(itemLoc.Key);
+            return itemLoc;
+        }
+
+        public ItemLocation AddLocationlessItem(ItemKey item)
+        {
+            LocationScope locScope = MakeSpecialScope();
+            ItemScope scope = new ItemScope(ScopeType.Special, locScope.UniqueID);
+            if (!Items.ContainsKey(item))
+            {
+                // must be done after all locations for an item are added
+                Items[item] = new ItemLocations();
+                Items[item].Unique = true;
+            }
+            return AddLocations(item, scope, locScope, Array.Empty<Location>());
+        }
+
+        private int specialScopeId = 1;
+        private LocationScope MakeSpecialScope()
+        {
+            return new LocationScope(FromGame.BB, ScopeType.Special, specialScopeId++, new SortedSet<int>(), new SortedSet<int>(), false);
+        }
+
+        public ItemLocation this[ItemLocKey key] => Items[key.Item].Locations[key.Scope];
+
+        public ItemLocation GetItemLoc(ItemLocKey key)
+        {
+            if (!Items.TryGetValue(key.Item, out ItemLocations locs))
+            {
+                throw new Exception($"Internal error: {key.Item} has no known locations");
+            }
+            if (!locs.Locations.TryGetValue(key.Scope, out ItemLocation loc))
+            {
+                throw new Exception($"Internal error: {key.Item} has no locations for {key.Scope}");
+            }
+            return loc;
+        }
+
+        public List<ItemLocKey> GetBaseItemLocs(LocationScope scope)
+        {
+            Func<ItemLocKey, bool> isTarget = targetKey => GetItemLoc(targetKey).Locs.Any(k => k.OtherBase == null);
+            List<ItemLocKey> bases = Locations[scope].Where(isTarget).ToList();
+            if (bases.Count() == 0)
+            {
+                return new List<ItemLocKey> { Locations[scope][0] };
+            }
+            return bases;
+        }
 
         // Location / Item types
         // One way to get an item
@@ -41,7 +105,7 @@ namespace Bloodborne_AP.Randomizer
                 this.Scope = Scope;
                 this.LocScope = LocScope;
             }
-            public ItemLocKey Key = new ItemLocKey(Item, LocScope); // pay attention to this later, sort it
+            public ItemLocKey Key => new ItemLocKey(Item, LocScope);
             public SortedSet<string> GetLocations()
             {
                 return new SortedSet<string>(Locs.SelectMany(k => k.Entities.Select(e => e.MapName)).Where(m => m != ""));
