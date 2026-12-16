@@ -11,7 +11,13 @@ namespace Bloodborne_AP.Randomizer
     public class LocationData
         // IComperables may need to be added to most of this
     {
-        // dictionarys
+        // Dictionarys
+        // Location info for all items
+        public readonly SortedDictionary<ItemKey, ItemLocation> Items = new();
+        //Index of locations by availability
+        public readonly SortedDictionary<LocationScope, List<ItemLocKey>> Locations = new();
+        //Boss entity to flag mapping - maybe not needed?
+        public Dictionary<uint, uint> BossFlags = new();
 
         // methods
         public LocationData() { }
@@ -35,7 +41,7 @@ namespace Bloodborne_AP.Randomizer
                 this.Scope = Scope;
                 this.LocScope = LocScope;
             }
-            public ItemLocKey Key = new ItemLocKey(Item, LocScope);
+            public ItemLocKey Key = new ItemLocKey(Item, LocScope); // pay attention to this later, sort it
             public SortedSet<string> GetLocations()
             {
                 return new SortedSet<string>(Locs.SelectMany(k => k.Entities.Select(e => e.MapName)).Where(m => m != ""));
