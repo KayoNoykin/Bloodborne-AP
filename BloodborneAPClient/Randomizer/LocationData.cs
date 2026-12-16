@@ -32,7 +32,7 @@ namespace Bloodborne_AP.Randomizer
             public bool Equals(ItemKey o) => o != null && Type == o.Type && ID == o.ID;
         }
         // One way to get an item
-        public class ItemLocation //change this
+        public class ItemLocation
         {
             public readonly ItemKey Item;
             public readonly List<Location> Locs;
@@ -55,7 +55,7 @@ namespace Bloodborne_AP.Randomizer
                 return new SortedSet<string>(Locs.SelectMany(k => k.Entities.Select(e => e.MapName)).Where(m => m != ""));
             }
             public int? ForcedQuantity { get; set; } // used for the AP part of this
-            public int Quantity
+            public int Quantity // should work, double check later
             {
                 get
                 {
@@ -68,7 +68,7 @@ namespace Bloodborne_AP.Randomizer
         }
         // All ways to get any particular item
         public class ItemLocations { }
-        // The different ways of getting an item - 
+        // The different ways of getting an item
         public class ItemScope 
         {
             public enum ScopeType

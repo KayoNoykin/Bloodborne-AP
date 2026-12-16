@@ -194,6 +194,5 @@
   </ItemGroup>
   <ItemGroup Label="Compile items now included by globbing that were not in the original project file">
     <Compile Remove="SoulsIds\SoulsIds\NightreignData.cs" />
-    <Compile Remove="Randomizer\LocationScraper.cs" />
   </ItemGroup>
 </Project>
