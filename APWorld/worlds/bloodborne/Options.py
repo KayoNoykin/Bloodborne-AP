@@ -1,1 +1,0 @@
-#define a class for every yaml option, aswell as a BloodborneOptions class to group them all
