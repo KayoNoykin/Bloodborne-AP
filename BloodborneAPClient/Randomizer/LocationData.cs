@@ -3,34 +3,19 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using static SoulsIds.GameSpec;
 
 namespace Bloodborne_AP.Randomizer
 {
     public class LocationData
+        // IComperables may need to be added to most of this
     {
-        // plan what data types are needed
-        public enum ItemType
-        {
-            Weapon = 0,
-            Protector = 1,
-            Accessory = 2,
-            Goods = 3,
-            Gem = 4, // potentially needed for blood gems
-            Custom = 5
-        }
-        // An items ID and type
-        public class ItemKey 
-        {
-            public readonly ItemType Type;
-            public readonly int ID;
-            public ItemKey(ItemType Type, int ID)
-            {
-                this.Type = Type;
-                this.ID = ID;
-            }
-            //second ItemKey definition maybe needed?
-            public bool Equals(ItemKey o) => o != null && Type == o.Type && ID == o.ID;
-        }
+        // dictionarys
+
+        // methods
+        public LocationData() { }
+
+        // Location / Item types
         // One way to get an item
         public class ItemLocation
         {
@@ -77,20 +62,102 @@ namespace Bloodborne_AP.Randomizer
                 Unique = false;
             }
         }
-        // The different ways of getting an item
-        public class ItemScope 
+
+        // Silos
+        // not entirely sure how much is needed for ap only
+        public enum AreaSiloType
         {
-            public enum ScopeType
+            None,
+            DLC,
+            Region,
+        }
+        // Index is index in region list ///look harder
+        public record AreaSilo(AreaSiloType Type, int Index, string Name = null)
+        {
+            public static readonly AreaSilo Default = new AreaSilo(AreaSiloType.None, 0);
+            public static AreaSilo ForDlc(bool dlc) => new AreaSilo(AreaSiloType.DLC, dlc ? 1 : 0, dlc ? "dlc" : "base");
+            public bool IsDefault() => Type == AreaSiloType.None;
+            public bool IsBaseGame() => Type == AreaSiloType.DLC && Index == 0;
+            public bool IsDlc() => Type == AreaSiloType.DLC && Index == 1;
+        }
+        // maybe even less needed
+        public enum ItemSiloType
+        {
+            None,
+            Manual,
+            WeaponType,
+            ArmorType,
+        }
+        public record ItemSilo(ItemSiloType Type, int Index, string Name = null)
+        {
+            public static readonly ItemSilo Default = new ItemSilo(ItemSiloType.None, 0);
+            public bool IsDefault() => Type == ItemSiloType.None;
+        }
+
+        // Keys
+        public enum ItemType
+        {
+            Weapon = 0,
+            Protector = 1,
+            Accessory = 2,
+            Goods = 3,
+            Gem = 4, // potentially needed for blood gems
+            Custom = 5
+        }
+        // An items ID and type
+        public class ItemKey
+        {
+            public readonly ItemType Type;
+            public readonly int ID;
+            public ItemKey(ItemType Type, int ID)
             {
-                Event,
-                Entity,
-                Material,
-                ShopInfinite,
-                ShopInfiniteEvent,
-                Model, // may not use
-                Special,
-                Asset,
+                this.Type = Type;
+                this.ID = ID;
             }
+            //second ItemKey definition maybe needed?
+            public bool Equals(ItemKey o) => o != null && Type == o.Type && ID == o.ID;
+        }
+
+        // Different conditions for acquiring an item at a given location
+        public class LocationScope
+        {
+            public readonly ScopeType Type;
+            // event / entity / material ID
+            public readonly int UniqueID;
+            public readonly SortedSet<int> ShopIDs;
+            public readonly SortedSet<int> ModelLots;
+            public readonly bool OnlyShops;
+            public readonly string IDStr;
+            public LocationScope(FromGame game, ScopeType Type, int UniqueID, SortedSet<int> ShopIDs, SortedSet<int> ModelLots, bool OnlyShops)
+            {
+                this.Type = Type;
+                this.UniqueID = UniqueID;
+                this.ShopIDs = ShopIDs;
+                this.ModelLots = ModelLots;
+                this.OnlyShops = OnlyShops;
+                int id = UniqueID;
+                // Group shops
+                if (OnlyShops)
+                {
+                    id = -1;
+                }
+                IDStr = $"{(int)Type}:{id}:{string.Join(",", ShopIDs)}:{string.Join(",", ModelLots)}";
+            }
+        }
+        public enum ScopeType
+        {
+            Event,
+            Entity,
+            Material,
+            ShopInfinite,
+            ShopInfiniteEvent,
+            Model, // may not use
+            Special,
+            Asset,
+        }
+        // The different ways of getting an item
+        public class ItemScope
+        {
             private readonly HashSet<ScopeType> eventTypes = new HashSet<ScopeType> { ScopeType.Event, ScopeType.ShopInfiniteEvent };
             private readonly ScopeType Type;
             public readonly int ID;
@@ -113,7 +180,7 @@ namespace Bloodborne_AP.Randomizer
             }
         }
         // All the information on a specific location
-        public class Location 
+        public class Location
         {
             public enum LocationType
             {
@@ -130,7 +197,7 @@ namespace Bloodborne_AP.Randomizer
             public readonly long ExternalID;
             public readonly Location OtherBase;
             public Location(
-                LocationType Type, int ID, string Text, 
+                LocationType Type, int ID, string Text,
                 List<EntityID> Entities, int Quantity, float Chance, Location OtherBase, string Subtype = null, long ExternalID = 0)
             {
                 this.Type = Type;
@@ -184,39 +251,6 @@ namespace Bloodborne_AP.Randomizer
             }
 
         }
-        // Different conditions for acquiring an item at a given location
-        public class LocationScope { }
         public class EntityID { }
-
-        // Silos
-        // not entirely sure how much is needed for ap only
-        public enum AreaSiloType
-        {
-            None,
-            DLC,
-            Region,
-        }
-        // Index is index in region list ///look harder
-        public record AreaSilo(AreaSiloType Type, int Index, string Name = null)
-        {
-            public static readonly AreaSilo Default = new AreaSilo(AreaSiloType.None, 0);
-            public static AreaSilo ForDlc(bool dlc) => new AreaSilo(AreaSiloType.DLC, dlc ? 1 : 0, dlc ? "dlc" : "base");
-            public bool IsDefault() => Type == AreaSiloType.None;
-            public bool IsBaseGame() => Type == AreaSiloType.DLC && Index == 0;
-            public bool IsDlc() => Type == AreaSiloType.DLC && Index == 1;
-        }
-        // maybe even less needed
-        public enum ItemSiloType
-        {
-            None,
-            Manual,
-            WeaponType,
-            ArmorType,
-        }
-        public record ItemSilo(ItemSiloType Type, int Index, string Name = null)
-        {
-            public static readonly ItemSilo Default = new ItemSilo(ItemSiloType.None, 0);
-            public bool IsDefault() => Type == ItemSiloType.None;
-        }
     }
 }
