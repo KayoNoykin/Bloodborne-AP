@@ -9,7 +9,6 @@ using System.IO;
 using static SoulsIds.GameSpec;
 using static Bloodborne_AP.Randomizer.LocationData;
 using static Bloodborne_AP.Randomizer.Utility;
-using System.Runtime.CompilerServices;
 
 namespace Bloodborne_AP.Randomizer
 {
@@ -155,13 +154,26 @@ namespace Bloodborne_AP.Randomizer
 
         public PARAM ItemParam(ItemType type) => Params[itemParams[type]];
         public PARAM ItemParam(ItemKey key) => Params[itemParams[key.Type]];
-
+        
+        // Extract Vanilla Files - maybe recheck later
+        private string GetVanillaPath(string bhdPath)
+        {
+            if (bhdPath.Contains("msgbnd") || bhdPath.Contains("luabnd"))
+            {
+                bhdPath = bhdPath.TrimStart('/');
+            }
+            else
+            {
+                bhdPath = Path.GetFileName(bhdPath);
+            }
+            return Path.Combine($@"{Dir}\Vanilla", bhdPath);
+        }
         private record VanillaFile(string Path, long Length, string Hash);
+        private static List<string> mismatchedFiles = new();
         public void UnpackVanilla(string gameDir, RandomizerOptions opt, Action notifyExtract = null)
         {
             mismatchedFiles.Clear();
             Dictionary<string, VanillaFile> allPaths = new();
-            List<string> missingFiles = new();
             string fileList = $@"{Dir}\Base\files.txt";
             foreach (var line in File.ReadLines(fileList))
             {
@@ -172,17 +184,9 @@ namespace Bloodborne_AP.Randomizer
                 string hash = parts[2];
                 allPaths[parts[0]] = new VanillaFile(path, length, hash);
             }
-            bool fileRequired(VanillaFile file)
-            {
-                return !missingFiles.Contains(file.Path);
-            }
             bool fileOkay(VanillaFile file)
             {
                 FileInfo localFile = new FileInfo(GetVanillaPath(file.Path));
-                if (!localFile.Exists)
-                {
-                    return !fileRequired(file);
-                }
                 if (file.Length != localFile.Length) return false;
                 return true;
             }
@@ -207,7 +211,33 @@ namespace Bloodborne_AP.Randomizer
             }
 #endif
             //this bit gets a little weird with no archives, check it out again later
-
+            foreach (VanillaFile file in allPaths.Values)
+            {
+                FileInfo gameFile = new FileInfo(Path.Combine(gameDir, file.Path.TrimStart('/')));
+                // check vanilla files are unmodified
+                if (!gameFile.Exists)
+                {
+                    throw new Exception($"Error: {gameFile.FullName} not found");
+                }
+                else
+                {
+                    if (gameFile.Length == file.Length && GetSHA1FileHash(gameFile.FullName) == file.Hash)
+                    {
+                        string outPath = GetVanillaPath(file.Path);
+                        Directory.CreateDirectory(Path.GetDirectoryName(outPath));
+                        gameFile.CopyTo(outPath, overwrite: true);
+                    }
+                    else
+                    {
+                        throw new Exception(
+                            $"Error: {gameFile.FullName} is not compatible with this version of the randomizer."
+                            + " Make sure your game files are unmodified."
+                            + $" (expected {file.Hash}, got {GetSHA1FileHash(gameFile.FullName)})");
+                    }
+                }
+            }
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
         }
     }
 }
