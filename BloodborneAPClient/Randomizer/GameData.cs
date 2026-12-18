@@ -65,7 +65,7 @@ namespace Bloodborne_AP.Randomizer
             [0x2000_0000] = ItemType.Accessory,
             [0x4000_0000] = ItemType.Goods,
             //gem is also potentially needed
-            //[0x8000_0000] = ItemType.Gem,
+            [0x8000_0000] = ItemType.Gem,
         };
         private readonly static Dictionary<ItemType, uint> ItemTypeMasks = MaskItemTypes.ToDictionary(e => e.Value, e => e.Key);
         public readonly Dictionary<string, string> Locations;
@@ -155,5 +155,59 @@ namespace Bloodborne_AP.Randomizer
 
         public PARAM ItemParam(ItemType type) => Params[itemParams[type]];
         public PARAM ItemParam(ItemKey key) => Params[itemParams[key.Type]];
+
+        private record VanillaFile(string Path, long Length, string Hash);
+        public void UnpackVanilla(string gameDir, RandomizerOptions opt, Action notifyExtract = null)
+        {
+            mismatchedFiles.Clear();
+            Dictionary<string, VanillaFile> allPaths = new();
+            List<string> missingFiles = new();
+            string fileList = $@"{Dir}\Base\files.txt";
+            foreach (var line in File.ReadLines(fileList))
+            {
+                string[] parts = line.Split(' ');
+                if (parts.Length < 3) throw new Exception($"Bad line {line} in {fileList}");
+                string path = parts[0];
+                long length = long.Parse(parts[1]);
+                string hash = parts[2];
+                allPaths[parts[0]] = new VanillaFile(path, length, hash);
+            }
+            bool fileRequired(VanillaFile file)
+            {
+                return !missingFiles.Contains(file.Path);
+            }
+            bool fileOkay(VanillaFile file)
+            {
+                FileInfo localFile = new FileInfo(GetVanillaPath(file.Path));
+                if (!localFile.Exists)
+                {
+                    return !fileRequired(file);
+                }
+                if (file.Length != localFile.Length) return false;
+                return true;
+            }
+            unpackPaths = allPaths.Keys.ToList();
+            Dictionary<string, VanillaFile> fixPaths = new(allPaths.Where(e => !fileOkay(e.Value)));
+            if (fixPaths.Count == 0)
+            {
+                return;
+            }
+            notifyExtract?.Invoke();
+#if DEBUG
+            if (Directory.Exists($@"{Dir}\Vanilla"))
+            {
+                if (opt["runbad"])
+                {
+                    return;
+                }
+                throw new Exception(
+                    "Incorrect or incomplete files were found in Vanilla directory!"
+                    + " Won't overwrite them in development build - delete the Vanilla directory so they can be regenerated."
+                    + $"\nFiles: {string.Join(", ", fixPaths.Keys)}");
+            }
+#endif
+            //this bit gets a little weird with no archives, check it out again later
+
+        }
     }
 }
