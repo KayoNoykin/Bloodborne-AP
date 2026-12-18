@@ -176,10 +176,14 @@ namespace Bloodborne_AP.Randomizer
             }
             else if (oldId < 0)
             {
+                throw new Exception($"Trying to add row {id} but it already exists");
+            }
+            if (oldId >= 0)
+            {
                 PARAM.Row baseRow = param[oldId];
                 if (baseRow == null)
                 {
-                    throw new Exception($"Could not find {name} {oldId} nwwded to add row {id}");
+                    throw new Exception($"Could not find {name} {oldId} needed to add row {id}");
                 }
                 GameEditor.CopyRow(baseRow, row);
             }
@@ -230,10 +234,8 @@ namespace Bloodborne_AP.Randomizer
             return Path.Combine($@"{Dir}\Vanilla", bhdPath);
         }
         private record VanillaFile(string Path, long Length, string Hash);
-        private static List<string> mismatchedFiles = new();
         public void UnpackVanilla(string gameDir, RandomizerOptions opt, Action notifyExtract = null)
         {
-            mismatchedFiles.Clear();
             Dictionary<string, VanillaFile> allPaths = new();
             string fileList = $@"{Dir}\Base\files.txt";
             foreach (var line in File.ReadLines(fileList))
