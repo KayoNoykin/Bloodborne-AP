@@ -9,6 +9,7 @@ using System.IO;
 using static SoulsIds.GameSpec;
 using static Bloodborne_AP.Randomizer.LocationData;
 using static Bloodborne_AP.Randomizer.Utility;
+using System.Windows.Controls;
 
 namespace Bloodborne_AP.Randomizer
 {
@@ -154,7 +155,57 @@ namespace Bloodborne_AP.Randomizer
 
         public PARAM ItemParam(ItemType type) => Params[itemParams[type]];
         public PARAM ItemParam(ItemKey key) => Params[itemParams[key.Type]];
+        public PARAM.Row AddRow(string name, int id, int oldId = -1)
+        {
+            PARAM param = Params[name];
+            PARAM.Row row = param[id];
+            if (row == null)
+            {
+                row = new PARAM.Row(id, "", param.AppliedParamdef);
+                param.Rows.Add(row);
+            }
+            else if (oldId < 0)
+            {
+                PARAM.Row baseRow = param[oldId];
+                if (baseRow == null)
+                {
+                    throw new Exception($"Could not find {name} {oldId} nwwded to add row {id}");
+                }
+                GameEditor.CopyRow(baseRow, row);
+            }
+            return row;
+        }
         
+        //not entirely sure why this is needed currently
+        public ItemKey NormalizeWeapon(ItemKey key)
+        {
+            if (key.Type == ItemType.Weapon && key.ID % 100 != 0)
+            {
+                return new ItemKey(key.Type, key.ID - (key.ID % 100));
+            }
+            return key;
+        }
+
+        public int? GetBaseAccessory(ItemKey key)
+        {
+            if (key.Type == ItemType.Accessory)
+            {
+                return key.ID - (key.ID % 10);
+            }
+            return null;
+        }
+
+        public string Name(ItemKey key)
+        {
+            string suffix = "";
+            if (key.Type == ItemType.Weapon && key.ID % 100 != 0)
+            {
+                suffix = $" +{key.ID % 100}";
+                key = new ItemKey(key.Type, key.ID - (key.ID % 100));
+            }
+            return ItemNames.ContainsKey(key) ? ItemNames[key] : $"?ITEM?" + $" ({key.Type}:{key.ID})") +suffix;
+        }
+
         // Extract Vanilla Files - maybe recheck later
         private string GetVanillaPath(string bhdPath)
         {
