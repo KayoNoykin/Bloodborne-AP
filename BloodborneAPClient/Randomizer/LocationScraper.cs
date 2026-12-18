@@ -1,10 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Threading.Tasks;
+using static Bloodborne_AP.Randomizer.LocationData;
 
 namespace Bloodborne_AP.Randomizer
 {
-    internal class LocationScraper
+    public class LocationScraper
     {
+        public LocationData FindItems() { }
+
+        public ItemLocs FindLocations() { }
+
+        public class ItemLocs { }
     }
 }
