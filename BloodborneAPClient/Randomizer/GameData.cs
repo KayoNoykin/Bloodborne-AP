@@ -95,9 +95,19 @@ namespace Bloodborne_AP.Randomizer
 
         public IReadOnlyDictionary<string, MSBB> BloodborneMaps { get; private set; }
 
-        // Names?
+        // Names
+        // do second pass later to check these
+        public SortedDictionary<ItemKey, string> ItemNames = new();
+        public SortedDictionary<string, List<ItemKey>> RevItemNames = new();
+        public SortedDictionary<int, string> LanternNames = new();
+        public SortedDictionary<int, string> LanternCats = new();
+        public SortedDictionary<int, string> QwcNamees = new();
+        public SortedDictionary<string, string> ModelNames = new();
 
-        private List<string> writtenFiles = new List<string>();
+        private SortedDictionary<int, string> lotNames = new();
+        private SortedDictionary<int, string> characterSplits = new();
+
+        private List<string> writtenFiles = new();
         private List<string> unpackPaths = new();
 
         public GameData(string dir)
@@ -203,7 +213,7 @@ namespace Bloodborne_AP.Randomizer
                 suffix = $" +{key.ID % 100}";
                 key = new ItemKey(key.Type, key.ID - (key.ID % 100));
             }
-            return ItemNames.ContainsKey(key) ? ItemNames[key] : $"?ITEM?" + $" ({key.Type}:{key.ID})") +suffix;
+            return (ItemNames.ContainsKey(key) ? ItemNames[key] : $"?ITEM?" + $" ({key.Type}:{key.ID})") + suffix;
         }
 
         // Extract Vanilla Files - maybe recheck later
