@@ -220,6 +220,56 @@ namespace Bloodborne_AP.Randomizer
             return (ItemNames.ContainsKey(key) ? ItemNames[key] : $"?ITEM?" + $" ({key.Type}:{key.ID})") + suffix;
         }
 
+        // re read this like 5 times
+        public string EntityName(Entity entity, bool detail = false, bool mapName = false)
+        {
+            string mapSuffix = mapName && !string.IsNullOrEmpty(entity.MapName)
+                ? " in " + MapLocationName(entity.MapName, entity.OriginalMapName, entity.Position)
+                : "";
+            if (!ExtractModelName(entity.Name, out string model))
+            {
+                return entity.Name + mapSuffix;
+            }
+            string modelName = model;
+            if (modelName = "c0000") // find what this model is
+            {
+                modelName = CharacterName(entity.CharaInitID) ?? "c0000";
+            } 
+            if (ModelNames.ContainsKey(modelName))
+            {
+                modelName = ModelNames[modelName];
+            }
+            if (!detail)
+            {
+                return modelName + mapSuffix;
+            }
+            List<string> details = new List<string>();
+            if (modelName != model)
+            {
+                details.Add(modelName);
+            }
+            if (entity.EntityID > 0)
+            {
+                details.Add($"id {entity.EntityID}");
+            }
+            if (entity.GroupIDs != null && entity.GroupIDs.Count > 0)
+            {
+                details.Add($"group {string.Join(",", entity.GroupIDs)}");
+            }
+            if (entity.NameID > 0)
+            {
+                string fmgName = ItemFMGs["NPC名" /* check this */][entity.NameID];
+                if (!string.IsNullOrEmpty(fmgName))
+                {
+                    details.Add($"[{fmgName}]");
+                }
+            }
+            return (entity.Type == null ? "" : $"{entity.Type} ")
+                + entity.Name
+                + (details.Count > 0 ? $" ({string.Join(" - ", details)})" : "")
+                + mapSuffix;
+        }
+
         // Extract Vanilla Files - maybe recheck later
         private string GetVanillaPath(string bhdPath)
         {
