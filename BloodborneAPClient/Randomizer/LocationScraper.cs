@@ -196,7 +196,7 @@ namespace Bloodborne_AP.Randomizer
                     if (simple)
                     {
                         SortedSet<string> areas = new SortedSet<string>(entities.Select(e => game.LocationNames[e.MapName]));
-                        SortedSet<string> models = new SortedSet<string>(entities.Select(e => e.Name.StartsWith("o") ? "Treasure" : game.EntityName(e)));
+                        SortedSet<string> models = new SortedSet<string>(entities.Select(e => e.Name.StartsWith("o") ? "Treasure" : game.EntityName(e))); // is this just treasure carp?
                         text2 = $"{string.Join(", ", models)}: {string.Join(", ", areas)}";
                         if (models.All(x => x == "unknown")) { text2 = "Unused/Unknown"; }
                         if (models.All(x => x == "Unused NPC")) { text2 = "Unused NPC"; }
