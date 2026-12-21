@@ -101,7 +101,7 @@ namespace Bloodborne_AP.Randomizer
         public SortedDictionary<string, List<ItemKey>> RevItemNames = new();
         public SortedDictionary<int, string> LanternNames = new();
         public SortedDictionary<int, string> LanternCats = new();
-        public SortedDictionary<int, string> QwcNamees = new();
+        public SortedDictionary<int, string> QwcNames = new();
         public SortedDictionary<string, string> ModelNames = new();
 
         private SortedDictionary<int, string> lotNames = new();

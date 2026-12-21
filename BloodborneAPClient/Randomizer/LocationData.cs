@@ -230,7 +230,7 @@ namespace Bloodborne_AP.Randomizer
         public class ItemScope
         {
             private readonly HashSet<ScopeType> eventTypes = new HashSet<ScopeType> { ScopeType.Event, ScopeType.ShopInfiniteEvent };
-            private readonly ScopeType Type;
+            public readonly ScopeType Type;
             public readonly int ID;
             public readonly int EventID;
             public ItemScope(ScopeType Type, int ID)
