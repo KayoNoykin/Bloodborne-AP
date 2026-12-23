@@ -10,6 +10,8 @@ using static SoulsIds.GameSpec;
 using static Bloodborne_AP.Randomizer.LocationData;
 using static Bloodborne_AP.Randomizer.Utility;
 using System.Windows.Controls;
+using System.Numerics;
+using System.Diagnostics.Eventing.Reader;
 
 namespace Bloodborne_AP.Randomizer
 {
@@ -103,6 +105,7 @@ namespace Bloodborne_AP.Randomizer
         public SortedDictionary<int, string> LanternCats = new();
         public SortedDictionary<int, string> QwcNames = new();
         public SortedDictionary<string, string> ModelNames = new();
+        //public Submaps Submaps = new(); //unclear what this is, maybe ER only?
 
         private SortedDictionary<int, string> lotNames = new();
         private SortedDictionary<int, string> characterSplits = new();
@@ -231,7 +234,7 @@ namespace Bloodborne_AP.Randomizer
                 return entity.Name + mapSuffix;
             }
             string modelName = model;
-            if (modelName = "c0000") // find what this model is
+            if (modelName == "c0000") // find what this model is
             {
                 modelName = CharacterName(entity.CharaInitID) ?? "c0000";
             } 
@@ -268,6 +271,30 @@ namespace Bloodborne_AP.Randomizer
                 + entity.Name
                 + (details.Count > 0 ? $" ({string.Join(" - ", details)})" : "")
                 + mapSuffix;
+        }
+
+        public string MapLocationName(string mapId, string lowLevelMapId = null, Vector3? pos = null)
+        {
+            if (LocationName(mapId, out string extra, lowLevelMapId, pos)) 
+            {
+                extra = $" ({extra})";
+            }
+            else
+            {
+                extra = "";
+            }
+            return $"{lowLevelMapId ?? mapId}" + extra;
+        }
+
+        // change if submaps are needed
+        public bool LocationName(string mapId, out string extra, string lowLevelMapId = null, Vector3? pos = null)
+        {
+            extra = null;
+            if (LocationNames.TryGetValue(mapId, out string mapName))
+            {
+                extra = mapName;
+            }
+            return extra != null;
         }
 
         // Extract Vanilla Files - maybe recheck later
